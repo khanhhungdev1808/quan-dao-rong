@@ -119,8 +119,8 @@ const stageNo = (i, j) => i * 5 + j;
 // ---------- Vượt ải 6v6. Số địch tăng dần theo đảo, trùm có quân đi kèm từ đảo 2
 const SODICH = [[1, 1, 2, 2, 0], [3, 3, 4, 4, 2], [3, 4, 4, 4, 2], [5, 5, 5, 5, 3], [5, 5, 5, 5, 3], [6, 6, 6, 6, 4], [6, 6, 6, 6, 4], [6, 6, 6, 6, 4]];
 // Sức của từng ải so với rồng cùng cấp của người chơi, chỉnh bằng mô phỏng (v6/chinh.js)
-const SUC = [[0.55,0.6,0.7,0.72,0.74],[0.91,0.89,0.8,0.73,0.71],[1.12,0.91,1.06,1.02,1.26],[0.96,0.96,0.96,1.01,0.98],[1.13,1.07,1.11,1.08,1.16],[1,0.98,0.97,0.97,1.13],[1.03,0.98,1,1.04,1.16],[0.91,0.9,0.9,0.92,1.01]];
-const SUCTA = [0.97,1.06,1.01,1.02,1.02,1.02,1.04,0.95];
+const SUC = [[0.55,0.6,0.7,0.72,0.74],[0.928,0.908,0.816,0.745,0.724],[1.131,0.919,1.071,1.03,1.273],[1.008,1.008,1.008,1.06,1.029],[1.192,1.129,1.171,1.139,1.224],[1.049,1.028,1.018,1.018,1.185],[1.079,1.027,1.048,1.09,1.216],[0.935,0.925,0.925,0.946,1.038]];
+const SUCTA = [1.011,1.105,1.053,1.063,1.063,1.063,1.084,0.99];
 // Luật của từng đảo, áp dụng cho cả hai bên, từ ải 2 trở đi
 const VUNG = {
   cay: ['Rừng chữa lành', 'Cuối vòng, con yếu nhất mỗi bên hồi 5% máu'], nuoc: ['Nước cuốn Nộ', 'Vòng 3, 6, 9: con nhiều Nộ nhất mỗi bên mất 1 Nộ'], lua: ['Dung nham', 'Cứ 3 vòng, dung nham chảy qua một cột đã báo trước và gây Cháy'], bang: ['Giáp băng', 'Vào trận ai cũng có khiên 8%. Khiên vỡ thì phản lại một ít sát thương'],
@@ -155,10 +155,10 @@ const NGAU = n => { let h = (n * 7919 + 13) >>> 0; return m => { h = (h * 110351
 const thapFoe = n => { const r = NGAU(n), lv = Math.min(20, 5 + Math.floor(n * .6)), so = n % 5 ? Math.min(5, 2 + Math.floor(n / 8)) : Math.min(4, 1 + Math.floor(n / 10)), them = Math.max(0, n - 25) * .03, V = [['dodon'], ['phapsu', 'khongche'], ['dausi', 'satthu'], ['hotro'], ['phapsu', 'satthu']], t = []; for (let q = 0; q < so; q++) { const P = BK.slice(0, 54).filter(k => V[q].includes(KN[k].vai) && !t.includes(k)); t.push(P[r(P.length)]); } const m = SUCTHAP[0] + them, d = SUCTHAP[1] + them, u = T6.xepDoi(t.map(k => ({ k, lv, mau: m, danh: d })));
   if (n % 5 === 0) { const b = Object.keys(TRUM)[(n / 5 - 1) % 8], dung = new Set([1]); u.forEach(x => { if (dung.has(x.o)) x.o = [0, 2, 4, 3, 5].find(o => !dung.has(o) && !u.some(y => y !== x && y.o === o)); dung.add(x.o); }); u.unshift({ k: b, lv, o: 1, mau: 1.7 + them, danh: .8 + them, khang: .4, lan: 2, trum: { pha: TRUM[b].pha.slice(1) } }); return { lv, boss: true, vung: els(b)[1] || 'am', t: [b, ...t], u }; }
   return { lv, vung: null, t, u }; };
-const SUCTHAP = [.62, .62];
+const SUCTHAP = [.645, .645];
 const quaThap = n => n % 5 ? { gold: 100 + 15 * n } : { gold: 300 + 20 * n, gem: 2, tc: 1 };
 // Thử thách theo hệ: mỗi ngày một hệ, chỉ rồng mang hệ đó được ra trận
-const THU = [['Dễ', 7, 4, .8, { gold: 200 }], ['Vừa', 12, 5, .9, { gold: 450, fruit: 15 }], ['Khó', 18, 6, 1, { gold: 900, gem: 2, tc: 1 }]];
+const THU = [['Dễ', 7, 4, .8, { gold: 200 }], ['Vừa', 12, 5, .94, { gold: 450, fruit: 15 }], ['Khó', 18, 6, 1.06, { gold: 900, gem: 2, tc: 1 }]];
 const thuFoe = (e, j, hat) => { const [, lv, so, m] = THU[j], r = NGAU(hat * 3 + j), kh = EK.find(x => BEATS[e] === x) || EK[0], t = [], V = [['dodon', 'dausi'], ['phapsu', 'khongche'], ['dausi', 'satthu'], ['hotro'], ['khongche', 'phapsu'], ['satthu', 'dausi']]; for (let q = 0; q < so; q++) { let P = BASE.filter(k => V[q].includes(KN[k].vai) && !t.includes(k) && (q % 2 || els(k).includes(kh))); if (!P.length) P = BASE.filter(k => V[q].includes(KN[k].vai) && !t.includes(k)); t.push(P[r(P.length)]); } return { lv, vung: e, t, u: T6.xepDoi(t.map(k => ({ k, lv, mau: m, danh: m }))) }; };
 // Trùm cuối tuần: 3 lượt mỗi vòng, tuyệt kỹ ở vòng 3 và vòng 6
 const TK = { lua: ['Hỏa ngục', [['tt', 'chay', 1]]], sam: ['Lôi đình', [['rut', 1]]], am: ['Hố đen', [['rut', 1]]], bang: ['Kỷ băng', [['tt', 'bang', .3]]], dat: ['Địa chấn', [['tt', 'vogiap', .6]]], quang: ['Thiên phạt', [['tt', 'loa', .6]]], nuoc: ['Sóng thần', [['tt', 'cham', 1]]], cay: ['Rừng nổi giận', [['tt', 'doc', 1, 1]]] };
