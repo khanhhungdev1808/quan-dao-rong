@@ -33,7 +33,7 @@ const crop1 = c => Math.round(CROPS[c].f * (1 + beau('chinh') / 100));
 const sp = (key, cls = '') => { const i = Math.max(0, SPR.indexOf(key)); if (i > 115) return `<i class="sp tt ${cls}" style="--c:${(i - 116) % 4};--r:${Math.floor((i - 116) / 4)}"></i>`; return `<i class="sp ${cls}" style="--c:${i % 11};--r:${Math.floor(i / 11)}"></i>`; };
 const an = (k, cls = '') => `<i class="an" data-k="${k}">${sp(k, cls)}</i>`;
 const tags = k => rtag(k) + ' ' + els(k).map(e => `<span class="tag" style="background:${E[e].c}">${E[e].t}</span>`).join(' ');
-const bg = k => `--bg:${k.startsWith('macvu') ? '#EFE0BE' : k.startsWith('lucduc') ? '#CFE0F3' : k.startsWith('lanvu') ? '#D9E2EC' : E[els(k)[0]].bg}`; // Mặc Vũ dùng nền giấy dó cho nổi nét mực
+const bg = k => `--bg:${k.startsWith('macvu') ? '#EFE0BE' : k.startsWith('lucduc') ? '#CFE0F3' : k.startsWith('lanvu') ? '#D9E2EC' : k.startsWith('luongnghi') ? '#EFE4E2' : E[els(k)[0]].bg}`; // Mặc Vũ dùng nền giấy dó cho nổi nét mực
 // ---------- Âm thanh (am.js)
 S.mus ??= true;
 const sfx = { tap: () => Am.play('cham'), coin: () => Am.play('xu', { v: .55 }), eat: () => Am.play('an', { v: .9 }), win: () => Am.play('thang', { v: .8 }), lose: () => Am.play('thua', { v: .7 }), no: () => Am.play('loi', { v: .6 }), up: () => Am.play('lencap', { v: .8 }), born: () => Am.play('nothat', { v: .85 }) };
@@ -334,6 +334,7 @@ const CH6 = {
   mongdiep: { m: [['roi', 'c/mongdiep-1', 2.2], ['moc', 'c/mongdiep', 6, { lo: 1 }], ['dom', '205,170,255', 1.1, 26, 'roi']] }, thientuc: { m: [['dan', 'c/thientuc-1', 2.2, 6], ['chem', null, 3.4, { n: 3 }]] },
   thangvan: { m: [['troi', 'c/thangvan', 11, { cao: 3, mo: .9 }], ['mua', 'cay-canh1', .8, 18], ['dom', '150,215,245', 1.2, 20]] }, 'thangvan-a': { m: [['moc', 'c/thangvan-a', 7.4, { lo: 1 }], ['dom', '255,205,80', 1.2, 24]] }, 'thangvan-b': { m: [['moc', 'c/thangvan-b', 7.4, { lo: 1 }], ['dom', '190,235,255', 1.2, 22]] },
   macvu: { m: [['luot', 'c/macvu-danh', 10], ['no', 'c/macvu-danh', 5]] }, 'macvu-a': { m: [['toi', '24,12,18', .35], ['luot', 'c/macvu-danh', 11], ['no', 'c/macvu-a', 7]] }, 'macvu-b': { m: [['moc', 'c/macvu-b', 7.4, { lo: 1 }], ['luot', 'c/macvu-danh', 9]] },
+  luongnghi: { m: [['luot', 'c/luongnghi-danh', 10.5], ['moc', 'lua-danh', 4], ['no', 'bang-no', 4.4]] }, 'luongnghi-a': { m: [['toi', '60,14,6', .4], ['luot', 'c/luongnghi-danh', 12], ['moc', 'lua-danh', 5.6], ['no', 'lua-no', 5]] }, 'luongnghi-b': { m: [['moc', 'bang-danh', 5.4], ['luot', 'c/luongnghi-danh', 9], ['mua', 'bang-tuyet', 1.1, 22], ['no', 'bang-no', 4.6]] },
   lanvu: { m: [['toi', '18,28,52', .3], ['luot', 'c/lanvu-danh', 10.5], ['moc', 'sam-danh', 4.6, { tu: 1 }]] }, 'lanvu-a': { m: [['toi', '22,14,52', .45], ['luot', 'c/lanvu-danh', 12], ['moc', 'sam-danh', 6, { tu: 1 }], ['no', 'sam-no', 4.6]] }, 'lanvu-b': { m: [['moc', 'c/lanvu-b', 7.4, { lo: 1 }], ['luot', 'c/lanvu-suong', 9], ['dom', '190,250,225', 1.2, 22]] },
   lucduc: { m: [['no', 'c/lucduc-danh', 7], ['mua', 'c/lucduc-long', 1.4, 14]] }, 'lucduc-a': { m: [['toi', '70,46,0', .28], ['cot', '255,220,120', 2.2], ['no', 'c/lucduc-danh', 8.4]] }, 'lucduc-b': { m: [['moc', 'c/lucduc-b', 7.4, { lo: 1 }], ['no', 'c/lucduc-danh', 5], ['mua', 'bang-tuyet', 1, 20]] },
   // rồng thức tỉnh: Chiêu diễn bằng cảnh riêng của nhánh

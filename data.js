@@ -52,6 +52,7 @@ const CUS = {
   macvu: { r: 3, e: ['nuoc', 'am'], n: 'Mặc Vũ', d: 'nét mực tàu', t: 'Đánh trúng đối thủ đang Lóa thì hồi máu' },
   lucduc: { r: 4, e: ['quang', 'bang'], n: 'Lục Dực', d: 'sáu cánh thiên giới', t: 'Lần đầu sắp gục thì khép cánh thoát được' },
   lanvu: { r: 3, e: ['nuoc', 'sam'], n: 'Lân Vũ', d: 'kỳ lân cưỡi bão', t: 'Hạ gục đối thủ thì được đi thêm một lượt' },
+  luongnghi: { r: 3, e: ['lua', 'bang'], n: 'Lưỡng Nghi', d: 'song long lửa băng', t: 'Vòng lẻ đánh thường gây Cháy, vòng chẵn gây Chậm' },
 };
 const CK = Object.keys(CUS);
 for (const k of CK) B[k] = [CUS[k].n, CUS[k].d]; // nối vào cuối để mã rồng cũ vẫn đúng
@@ -61,7 +62,7 @@ const kid = k => k + '-nhi';
 const pair = (a, b) => a === b ? a : B[a + '-' + b] ? a + '-' + b : b + '-' + a;
 // Thứ tự hình trong img/bo-rong.webp (8 cột, 7 hàng)
 const SPR = ['lua','bang','cay','sam','dat','nuoc','quang','am','cay-lua','lua-bang','dat-lua','lua-sam','bang-cay','dat-cay','cay-sam','bang-dat','sam-bang','dat-sam','nuoc-lua','nuoc-bang','cay-nuoc','sam-nuoc','dat-nuoc','quang-lua','bang-quang','quang-cay','sam-quang','dat-quang','nuoc-quang','lua-am','am-bang','am-cay','am-sam','dat-am','am-nuoc','am-quang',
-  ...['lua','bang','cay','sam','dat','nuoc','quang','am'].map(k => k + '-nhi'), ...['lua','bang','cay','sam','dat','nuoc','quang','am'].map(k => k + '-trung'), ...CK.slice(0, 18), ...CK.slice(0, 18).map(k => k + '-nhi'), ...BASE.filter(k => k.includes('-')).map(k => k + '-nhi'), 'tinhha-a', 'tinhha-b', 'kiemhao-a', 'kiemhao-b', 'dat-cay-a', 'dat-cay-b', 'lachong-a', 'lachong-b', 'hoaphung-a', 'hoaphung-b', 'cuuvi-a', 'cuuvi-b', 'thangvan', 'thangvan-nhi', 'thangvan-a', 'thangvan-b', 'macvu', 'macvu-nhi', 'macvu-a', 'macvu-b', 'lucduc', 'lucduc-nhi', 'lucduc-a', 'lucduc-b', 'lanvu', 'lanvu-nhi', 'lanvu-a', 'lanvu-b'];
+  ...['lua','bang','cay','sam','dat','nuoc','quang','am'].map(k => k + '-nhi'), ...['lua','bang','cay','sam','dat','nuoc','quang','am'].map(k => k + '-trung'), ...CK.slice(0, 18), ...CK.slice(0, 18).map(k => k + '-nhi'), ...BASE.filter(k => k.includes('-')).map(k => k + '-nhi'), 'tinhha-a', 'tinhha-b', 'kiemhao-a', 'kiemhao-b', 'dat-cay-a', 'dat-cay-b', 'lachong-a', 'lachong-b', 'hoaphung-a', 'hoaphung-b', 'cuuvi-a', 'cuuvi-b', 'thangvan', 'thangvan-nhi', 'thangvan-a', 'thangvan-b', 'macvu', 'macvu-nhi', 'macvu-a', 'macvu-b', 'lucduc', 'lucduc-nhi', 'lucduc-a', 'lucduc-b', 'lanvu', 'lanvu-nhi', 'lanvu-a', 'lanvu-b', 'luongnghi', 'luongnghi-nhi', 'luongnghi-a', 'luongnghi-b'];
 const CROPS = {
   dau: { t: 'Dâu',  c: '#E8342A', cost: 10, s: 30,  f: 5 },
   cam: { t: 'Cam',  c: '#F28A1A', cost: 20, s: 180, f: 14 },

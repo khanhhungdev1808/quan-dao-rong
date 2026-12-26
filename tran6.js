@@ -182,7 +182,7 @@ const T6 = (() => {
   const thuong = (tr, u, t) => {
     const canchien = u.kieu === 'can', p = u.p, xa = canchien && hang(u.o) && ban(tr, u).some(v => !hang(v.o)) ? tr.S.voi : 1, m = { thuong: 1, canchien, don: 1, xuyen: p.khi === 'danh' && p.lam.some(v => v[0] === 'xuyen') };
     gi(tr, 'ra', { u: u.id, loai: 'thuong', ten: u.n.thuong[0], muc: [t.id], kieu: u.kieu, nhat: u.n.thuong[2] || 1 }); const d = danh(tr, u, t, (canchien ? tr.S.can : tr.S.xa) * xa, m); u.dem.danh = (u.dem.danh || 0) + 1;
-    if (d && u.hp > 0 && p.khi === 'trung' && (!p.can || t.st[p.can]) && trung(tr, p.tile ?? 1)) chay(tr, u, p.lam, { t, d }); doiNo(tr, u, 1, 'thuong');
+    if (d && u.hp > 0 && p.khi === 'trung' && (!p.can || t.st[p.can]) && trung(tr, p.tile ?? 1)) chay(tr, u, p.lam, { t, d }); if (d && u.hp > 0 && t.hp > 0 && p.khi === 'luanphien') datTT(tr, u, t, tr.v % 2 ? 'chay' : 'cham'); doiNo(tr, u, 1, 'thuong');
   };
   const chieu = (tr, u, t) => {
     const [ten, nh, lamgi, lan] = u.n.chieu, muc = nhan(tr, u, t); u.no -= tr.S.noGia; gi(tr, 'ra', { u: u.id, loai: 'chieu', ten, nham: nh, muc: muc.map(v => v.id) }); gi(tr, 'no', { u: u.id, d: -tr.S.noGia, no: u.no, loai: 'chieu' });
