@@ -36,8 +36,8 @@ const SO = {
   nguoi: {},
 };
 // Đường sức mạnh: chỉ số nền theo độ hiếm (-1 là Cơ bản), nhân cho cả máu lẫn sức đánh. Mỗi sao thêm SAO6
-const NEN6 = { '-1': 1, 0: 1.04, 1: 1.08, 2: 1.13, 3: 1.19, 4: 1.26 }, SAO6 = .03, SAOMAX = 5;
-const bac6 = k => CUS[k] ? CUS[k].r : KN[k].r ?? -1, sao6 = d => 1 + SAO6 * Math.max(0, Math.min(SAOMAX, d?.sa || 0)), he6 = d => NEN6[bac6(d.k)] * sao6(d);
+const NEN6 = { '-1': 1, 0: 1.04, 1: 1.08, 2: 1.13, 3: 1.19, 4: 1.26 }, SAO6 = .03, SAOMAX = 5, BAC6 = .08, BACMAX = 2; // đủ 5 sao thì lên bậc + rồi ++, mỗi bậc thêm BAC6
+const bac6 = k => CUS[k] ? CUS[k].r : KN[k].r ?? -1, sao6 = d => 1 + SAO6 * Math.max(0, Math.min(SAOMAX, d?.sa || 0)), cong6 = d => 1 + BAC6 * Math.max(0, Math.min(BACMAX, d?.bc || 0)), he6 = d => NEN6[bac6(d.k)] * sao6(d) * cong6(d);
 const KN = {
   // ---------- 8 rồng cơ bản: nội tại lấy từ đặc tính hệ
   lua: { vai: 'phapsu', cs: 1.02, thuong: ['Phun lửa', 'xa'], chieu: ['Biển lửa', 'tat', [['st', .52], ['tt', 'chay', .5]]], noitai: { khi: 'danh', lam: [['nhan', 1.12]] } },
