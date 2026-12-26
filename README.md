@@ -15,15 +15,26 @@ Mở http://localhost:8000. Phải chạy qua máy chủ như trên, mở thẳn
 | Tệp | Nội dung |
 | --- | --- |
 | `index.html` | Khung trang, thứ tự nạp các tệp |
+| `can-bang.js` | **Mọi con số cân bằng sức mạnh**, chi phí, độ khó, mốc Tinh thông |
 | `data.js` | Danh sách rồng, hệ, độ hiếm, chỉ số |
-| `ky-nang.js` | Chiêu, nội tại, thức tỉnh và các số cân bằng |
+| `ky-nang.js` | Chiêu, nội tại, thức tỉnh, lời mô tả |
 | `tran6.js` | Luật trận 6v6, không dính tới màn hình |
 | `game.js` | Các màn chơi, nút bấm, lưu game |
 | `hu.js`, `goi.js` | Hào quang của từng con, bảng cắt các tấm hình ghép |
 | `rong.js` | Cử động của rồng |
-| `dao.js`, `bay.js`, `hung.js`, `fx.js`, `tt.js` | Đảo, Bay vượt vòng, Hứng quả, hiệu ứng, thời tiết |
+| `dao.js`, `fx.js`, `tt.js` | Đảo, hiệu ứng, thời tiết |
+| `sw.js`, `tep.json` | Giữ sẵn tệp trên máy người chơi, chơi được khi mất mạng |
+| `cong-cu/` | Công cụ chạy bằng Node: đóng gói, giả lập, kiểm tra |
+| `docs/` | Thiết kế hệ thống sức mạnh và kết quả cân bằng |
 | `am.js` | Âm thanh |
 | `rong/`, `hu/`, `img/`, `fx/`, `am/` | Hình và âm thanh |
+
+## Sau khi sửa
+
+```bash
+node cong-cu/kiem-tra.js   # luật trận còn đúng không
+node cong-cu/dong-goi.js   # bắt buộc trước khi commit, để người chơi cũ nhận bản mới
+```
 
 ## Lưu game
 
