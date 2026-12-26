@@ -67,6 +67,12 @@ Mỗi hệ một kiểu, ghép từ tranh hiệu ứng đã vẽ sẵn trong gam
 | Ánh sáng | Trang nghiêm | Đĩa sáng hạ xuống, tia tỏa đều | Đôi cánh vàng mở chậm, lông vũ rơi |
 | Bóng tối | Rình rồi vồ | Trăng máu dâng sau rừng gai, một nhát vuốt, dơi túa ra | Nhát vuốt thứ hai, đàn dơi đông gấp đôi |
 
+![Tám màn mốc cấp 5](anh/3-moc-cap-5.jpg)
+
+![Trong trận](anh/3-trong-tran.jpg)
+
+*Ảnh trong trận gọi thử bốn hệ trên cùng một con để so sánh.*
+
 Rồng hai hệ có thêm hạt màu của hệ thứ hai. Để nhẹ máy: vẽ bằng canvas 2D, độ nét tối đa 1,5 lần, mảnh tranh và quầng sáng dựng sẵn một lần, không quá 150 hạt. Máy vẽ chậm hơn 40 khung mỗi giây thì tự giảm độ nét và bớt nửa số hạt. Bật "giảm chuyển động" thì chỉ hiện cảnh tĩnh.
 
 ## Bản lưu
@@ -87,5 +93,5 @@ Rồng lưu thêm `sa` (sao), `bc` (bậc), `kc` (cấp Chiêu), `kn` (cấp n�
 1. **Tên tác giả commit.** Lịch sử chỉ có "Claude" nên không lấy được tên từ đó. Dùng tài khoản chủ repo `khanhhungdev1808` với địa chỉ noreply của GitHub.
 2. **Giữ hệ thống đã có** thay vì viết mới song song.
 3. **Không thêm bậc thứ ba.** Yêu cầu nêu "Thần Thoại, +, ++" và người chơi cũ đang có dữ liệu theo đúng hai bậc này.
-4. **Đổi bốn mốc quá mạnh.** Giả lập cho thấy "vào trận được 1 Nộ" một mình đáng 17 đến 22 điểm phần trăm thắng, gấp ba mốc khác. Nghìn chân chạy trước (Thiên Túc) và Gió lên sớm (Diều Giấy) đổi thành được Nhanh 2 vòng; Bình minh (Thái Dương) thành khiên 10%; Cánh bướm thứ ba (Mộng Điệp) thành đánh thêm 35% sức đánh. Mười mốc khác giảm con số.
+4. **Đổi bốn mốc quá mạnh.** Giả lập cho thấy "vào trận được 1 Nộ" một mình đáng 17 đến 22 điểm phần trăm thắng, gấp ba mốc khác. Nghìn chân chạy trước (Thiên Túc) và Gió lên sớm (Diều Giấy) đổi thành được Nhanh 2 vòng; Bình minh (Thái Dương) thành khiên 10%; Cánh bướm thứ ba (Mộng Điệp) thành đánh thêm 35% sức đánh. Mười sáu mốc khác giảm con số hoặc đổi thành khiên.
 5. **Thức tỉnh không còn cố định 5%.** Có nhánh trước đây chọn xong lại yếu đi (Trống Trận của Lạc Hồng, Mùa Vàng của Thang Vân). Giờ mỗi nhánh có số riêng, ghi trong màn chọn nhánh.
