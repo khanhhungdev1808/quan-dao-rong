@@ -8,14 +8,14 @@ Tệp này do `node cong-cu/gia-lap.js` tự ghi, đừng sửa tay. Hai bên đ
 
 | Độ hiếm | Nền | Số rồng | Trung bình | Thấp nhất | Cao nhất |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Cơ bản | ×1,00 | 8 | 42,7% | 42,3% (Hàn Nguyệt) | 43,1% (Dạ Ảnh) |
-| Thường | ×1,05 | 15 | 46,2% | 45,8% (Nhiệt Tuyền) | 46,8% (Kẹo Bông) |
-| Hiếm | ×1,10 | 15 | 50,0% | 49,1% (Xuyên Sơn) | 50,8% (Băng Phách) |
-| Sử thi | ×1,15 | 14 | 53,3% | 52,4% (Nhật Thực) | 53,7% (Cực Quang) |
-| Huyền thoại | ×1,20 | 7 | 56,9% | 56,5% (Mặc Vũ) | 57,7% (Thiên Túc) |
-| Thần thoại | ×1,25 | 2 | 60,6% | 60,3% (Tinh Hà) | 60,9% (Lục Dực) |
+| Cơ bản | ×1,00 | 8 | 42,8% | 42,1% (Thương Hải) | 43,6% (Dạ Ảnh) |
+| Thường | ×1,05 | 15 | 46,2% | 45,5% (Nhiệt Tuyền) | 47,4% (Dạ Quang) |
+| Hiếm | ×1,10 | 15 | 49,9% | 49,3% (Vũ Anh) | 50,5% (Thủy Tiên) |
+| Sử thi | ×1,15 | 14 | 53,3% | 52,5% (Lưu Sa) | 53,7% (Hải Uyên) |
+| Huyền thoại | ×1,20 | 7 | 57,0% | 56,4% (Thang Vân) | 57,3% (Lưỡng Nghi) |
+| Thần thoại | ×1,25 | 2 | 60,7% | 60,2% (Tinh Hà) | 61,1% (Lục Dực) |
 
-Mỗi bậc hiếm hơn thêm trung bình **3,56 điểm phần trăm** thắng. Độ thẳng của đường: R² = 0,9998 (1 là thẳng tuyệt đối). Từng con lệch khỏi đường trung bình 0,35 điểm; lệch nhất là Nhật Thực, -1,0 điểm. Sai số của phép đo khoảng ±0,7 điểm.
+Mỗi bậc hiếm hơn thêm trung bình **3,55 điểm phần trăm** thắng. Độ thẳng của đường: R² = 0,9998 (1 là thẳng tuyệt đối). Từng con lệch khỏi đường trung bình 0,38 điểm; lệch nhất là Dạ Quang, +1,1 điểm. Sai số của phép đo khoảng ±0,7 điểm.
 
 ## 2. Độ hiếm × sao × bậc
 
@@ -23,12 +23,12 @@ Một con ở nấc đó, năm đồng đội và đối thủ đều 0 sao. 600
 
 | Độ hiếm | 0★ | 1★ | 2★ | 3★ | 4★ | 5★ | + | ++ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cơ bản | 43% | 45% | 48% | 50% | 54% | 55% | 62% | 69% |
-| Thường | 48% | 50% | 52% | 55% | 56% | 58% | 64% | 69% |
-| Hiếm | 50% | 54% | 55% | 58% | 61% | 64% | 71% | 78% |
-| Sử thi | 54% | 56% | 60% | 62% | 65% | 66% | 74% | 81% |
-| Huyền thoại | 55% | 60% | 61% | 65% | 66% | 69% | 75% | 81% |
-| Thần thoại | 59% | 63% | 65% | 68% | 71% | 74% | 82% | 88% |
+| Cơ bản | 43% | 45% | 48% | 51% | 53% | 55% | 64% | 72% |
+| Thường | 47% | 48% | 52% | 54% | 55% | 58% | 64% | 71% |
+| Hiếm | 49% | 53% | 56% | 58% | 62% | 65% | 72% | 77% |
+| Sử thi | 55% | 56% | 58% | 63% | 64% | 67% | 74% | 80% |
+| Huyền thoại | 56% | 58% | 62% | 63% | 67% | 68% | 76% | 82% |
+| Thần thoại | 59% | 62% | 66% | 69% | 72% | 75% | 83% | 87% |
 
 ## 3. Vai trò
 
@@ -36,12 +36,12 @@ Một con ở nấc đó, năm đồng đội và đối thủ đều 0 sao. 600
 
 | Vai | Không có | 1 con | 2 con | Từ 3 con |
 | --- | ---: | ---: | ---: | ---: |
-| Đỡ đòn | 50,7% | 49,4% | 49,5% | 52,3% |
-| Đấu sĩ | 49,4% | 50,8% | 50,1% | 46,2% |
-| Sát thủ | 50,2% | 50,1% | 49,2% | 48,1% |
-| Pháp sư | 49,8% | 49,9% | 50,6% | 49,5% |
-| Khống chế | 49,9% | 50,0% | 50,4% | 49,1% |
-| Hỗ trợ | 46,6% | 52,3% | 50,6% | 46,7% |
+| Đỡ đòn | 51,3% | 49,1% | 49,3% | 52,5% |
+| Đấu sĩ | 48,9% | 51,1% | 50,7% | 45,2% |
+| Sát thủ | 50,1% | 49,9% | 50,4% | 48,5% |
+| Pháp sư | 49,5% | 50,4% | 50,4% | 48,1% |
+| Khống chế | 49,8% | 50,1% | 50,2% | 49,5% |
+| Hỗ trợ | 46,9% | 52,1% | 50,7% | 46,7% |
 
 ## 4. Cả đội gặp cả đội
 
@@ -49,89 +49,89 @@ Hàng đánh cột, ô là tỉ lệ thắng của hàng. Cả sáu con cùng đ
 
 |  | Cơ bản 0★ | Cơ bản 5★ | Cơ bản ++ | Hiếm 0★ | Hiếm 5★ | Sử thi 0★ | Sử thi 5★ | Sử thi ++ | Huyền thoại 0★ | Huyền thoại 5★ | Huyền thoại ++ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Cơ bản 0★** | – | 0 | 0 | 15 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
-| **Cơ bản 5★** | 100 | – | 0 | 88 | 13 | 72 | 6 | 0 | 45 | 0 | 0 |
-| **Cơ bản ++** | 100 | 100 | – | 100 | 91 | 100 | 76 | 6 | 97 | 50 | 0 |
-| **Hiếm 0★** | 85 | 12 | 0 | – | 2 | 23 | 0 | 0 | 28 | 0 | 0 |
-| **Hiếm 5★** | 100 | 87 | 9 | 98 | – | 93 | 23 | 0 | 89 | 28 | 0 |
-| **Sử thi 0★** | 94 | 28 | 0 | 77 | 7 | – | 2 | 0 | 33 | 1 | 0 |
-| **Sử thi 5★** | 100 | 95 | 24 | 100 | 77 | 98 | – | 2 | 95 | 34 | 1 |
-| **Sử thi ++** | 100 | 100 | 94 | 100 | 100 | 100 | 98 | – | 100 | 96 | 33 |
-| **Huyền thoại 0★** | 100 | 56 | 3 | 72 | 11 | 67 | 5 | 0 | – | 2 | 0 |
-| **Huyền thoại 5★** | 100 | 100 | 50 | 100 | 72 | 99 | 66 | 4 | 98 | – | 2 |
-| **Huyền thoại ++** | 100 | 100 | 100 | 100 | 100 | 100 | 99 | 67 | 100 | 98 | – |
+| **Cơ bản 0★** | – | 0 | 0 | 16 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| **Cơ bản 5★** | 100 | – | 0 | 89 | 14 | 71 | 6 | 0 | 43 | 0 | 0 |
+| **Cơ bản ++** | 100 | 100 | – | 100 | 91 | 100 | 75 | 6 | 98 | 49 | 0 |
+| **Hiếm 0★** | 84 | 11 | 0 | – | 1 | 22 | 1 | 0 | 28 | 1 | 0 |
+| **Hiếm 5★** | 100 | 86 | 9 | 99 | – | 92 | 22 | 0 | 90 | 28 | 0 |
+| **Sử thi 0★** | 93 | 29 | 0 | 78 | 8 | – | 3 | 0 | 35 | 1 | 0 |
+| **Sử thi 5★** | 100 | 94 | 25 | 99 | 78 | 97 | – | 2 | 94 | 35 | 1 |
+| **Sử thi ++** | 100 | 100 | 94 | 100 | 100 | 100 | 98 | – | 100 | 97 | 34 |
+| **Huyền thoại 0★** | 100 | 57 | 2 | 72 | 10 | 65 | 6 | 0 | – | 2 | 0 |
+| **Huyền thoại 5★** | 100 | 100 | 51 | 99 | 72 | 99 | 65 | 3 | 98 | – | 1 |
+| **Huyền thoại ++** | 100 | 100 | 100 | 100 | 100 | 100 | 99 | 66 | 100 | 99 | – |
 
 ## 5. Tinh thông
 
 Một con học 7 điểm, cả trận còn lại chưa học. Cùng đội, cùng đối thủ, cùng hạt ngẫu nhiên. Cột là số điểm phần trăm thắng tăng thêm.
 
-Trung bình: dồn Chiêu (5/2) **+14,5**, dồn nội tại (2/5) **+14,9**.
+Trung bình: dồn Chiêu (5/2) **+19,8**, dồn nội tại (2/5) **+19,1**.
 
 | Rồng | Độ hiếm | Dồn Chiêu | Dồn nội tại | Hướng nên học |
 | --- | ---: | ---: | ---: | ---: |
-| Tinh Hà | Thần thoại | +20,1 | +17,8 | Cả hai |
-| Lục Dực | Thần thoại | +19,8 | +11,6 | Chiêu |
-| Thiên Túc | Huyền thoại | +27,9 | +11,8 | Chiêu |
-| Lạc Hồng | Huyền thoại | +17,2 | +20,8 | Nội tại |
-| Lưỡng Nghi | Huyền thoại | +15,8 | +19,6 | Nội tại |
-| Thang Vân | Huyền thoại | +12,2 | +19,5 | Nội tại |
-| Hỏa Phụng | Huyền thoại | +11,9 | +18,3 | Nội tại |
-| Lân Vũ | Huyền thoại | +9,4 | +16,5 | Nội tại |
-| Mặc Vũ | Huyền thoại | +13,4 | +9,8 | Chiêu |
-| Mộng Điệp | Sử thi | +26,5 | +18,0 | Chiêu |
-| Nhật Thực | Sử thi | +21,3 | +19,4 | Cả hai |
-| Thiên Hỏa | Sử thi | +21,2 | +16,6 | Chiêu |
-| Lôi Thần | Sử thi | +19,2 | +14,2 | Chiêu |
-| Vá Mộng | Sử thi | +13,4 | +18,6 | Nội tại |
-| Cực Quang | Sử thi | +16,5 | +15,0 | Cả hai |
-| Hải Uyên | Sử thi | +19,6 | +10,5 | Chiêu |
-| Lưu Ly | Sử thi | +13,1 | +16,0 | Cả hai |
-| Ngọc Đao | Sử thi | +10,7 | +14,9 | Nội tại |
-| Kiếm Hào | Sử thi | +7,2 | +17,0 | Nội tại |
-| Cổ Sương | Sử thi | +9,5 | +12,5 | Nội tại |
-| Hoàng Kim | Sử thi | +14,8 | +5,9 | Chiêu |
-| Sơn Quân | Sử thi | +5,6 | +15,0 | Nội tại |
-| Lưu Sa | Sử thi | +6,2 | +11,4 | Nội tại |
-| Cửu Vĩ | Hiếm | +17,6 | +20,6 | Nội tại |
-| Hắc Diệu | Hiếm | +19,2 | +15,8 | Chiêu |
-| Băng Phách | Hiếm | +15,2 | +18,3 | Nội tại |
-| Mật Vương | Hiếm | +14,8 | +18,2 | Nội tại |
-| Thủy Tiên | Hiếm | +12,1 | +20,2 | Nội tại |
-| Bão Tuyết | Hiếm | +18,0 | +13,2 | Chiêu |
-| Hải Nguyệt | Hiếm | +13,6 | +16,6 | Cả hai |
-| Thái Dương | Hiếm | +20,0 | +7,6 | Chiêu |
-| Vũ Anh | Hiếm | +8,2 | +17,9 | Nội tại |
-| Hắc Hỏa | Hiếm | +12,8 | +12,0 | Cả hai |
-| Trân Châu | Hiếm | +15,2 | +8,3 | Chiêu |
-| Thạch Anh | Hiếm | +10,6 | +12,2 | Cả hai |
-| Xuyên Sơn | Hiếm | +7,6 | +13,4 | Nội tại |
-| Hắc Lôi | Hiếm | +15,8 | +4,7 | Chiêu |
-| Địa Chấn | Hiếm | +8,1 | +8,7 | Cả hai |
-| Diều Giấy | Thường | +22,2 | +15,5 | Chiêu |
-| Bạo Vũ | Thường | +19,0 | +18,7 | Cả hai |
-| Kẹo Bông | Thường | +15,5 | +21,6 | Nội tại |
-| Lục Bình | Thường | +12,0 | +22,4 | Nội tại |
-| Yên Hà | Thường | +19,3 | +13,4 | Chiêu |
-| Hồng Liên | Thường | +16,7 | +16,0 | Cả hai |
-| Kim Ngân | Thường | +14,7 | +18,0 | Nội tại |
-| Dạ Quang | Thường | +14,2 | +17,4 | Nội tại |
-| Dung Nham | Thường | +12,4 | +13,4 | Cả hai |
-| San Hô | Thường | +9,3 | +16,3 | Nội tại |
-| Nhiệt Tuyền | Thường | +15,0 | +10,4 | Chiêu |
-| Trúc Lâm | Thường | +11,2 | +14,1 | Cả hai |
-| Độc Đằng | Thường | +12,4 | +12,5 | Cả hai |
-| Hàn Triều | Thường | +10,9 | +12,0 | Cả hai |
-| Cổ Thụ | Thường | +6,6 | +8,1 | Cả hai |
-| Kim Quang | Cơ bản | +16,1 | +22,8 | Nội tại |
-| Thanh Diệp | Cơ bản | +19,8 | +18,8 | Cả hai |
-| Xích Diễm | Cơ bản | +13,7 | +15,0 | Cả hai |
-| Hàn Nguyệt | Cơ bản | +15,3 | +13,1 | Cả hai |
-| Thương Hải | Cơ bản | +16,2 | +12,0 | Chiêu |
-| Dạ Ảnh | Cơ bản | +10,6 | +13,8 | Nội tại |
-| Thạch Sơn | Cơ bản | +8,8 | +13,5 | Nội tại |
-| Lôi Vân | Cơ bản | +10,0 | +8,7 | Cả hai |
+| Lục Dực | Thần thoại | +21,1 | +17,8 | Chiêu |
+| Tinh Hà | Thần thoại | +17,4 | +12,4 | Chiêu |
+| Mặc Vũ | Huyền thoại | +25,4 | +23,5 | Cả hai |
+| Lưỡng Nghi | Huyền thoại | +24,6 | +22,2 | Cả hai |
+| Lân Vũ | Huyền thoại | +21,5 | +22,7 | Cả hai |
+| Hỏa Phụng | Huyền thoại | +22,3 | +21,3 | Cả hai |
+| Thang Vân | Huyền thoại | +19,5 | +19,8 | Cả hai |
+| Lạc Hồng | Huyền thoại | +17,0 | +18,6 | Cả hai |
+| Thiên Túc | Huyền thoại | +12,1 | +13,0 | Cả hai |
+| Ngọc Đao | Sử thi | +29,2 | +27,2 | Cả hai |
+| Nhật Thực | Sử thi | +27,7 | +24,4 | Chiêu |
+| Lưu Sa | Sử thi | +26,3 | +24,8 | Cả hai |
+| Thiên Hỏa | Sử thi | +24,2 | +24,1 | Cả hai |
+| Mộng Điệp | Sử thi | +22,4 | +24,5 | Cả hai |
+| Kiếm Hào | Sử thi | +21,6 | +22,6 | Cả hai |
+| Cực Quang | Sử thi | +21,6 | +21,4 | Cả hai |
+| Sơn Quân | Sử thi | +18,3 | +21,5 | Nội tại |
+| Cổ Sương | Sử thi | +17,8 | +19,2 | Cả hai |
+| Lôi Thần | Sử thi | +21,0 | +15,4 | Chiêu |
+| Hoàng Kim | Sử thi | +18,7 | +16,8 | Cả hai |
+| Vá Mộng | Sử thi | +15,6 | +19,7 | Nội tại |
+| Lưu Ly | Sử thi | +17,3 | +17,3 | Cả hai |
+| Hải Uyên | Sử thi | +19,8 | +9,0 | Chiêu |
+| Hải Nguyệt | Hiếm | +26,6 | +28,1 | Cả hai |
+| Trân Châu | Hiếm | +27,8 | +25,0 | Cả hai |
+| Hắc Diệu | Hiếm | +26,5 | +23,7 | Cả hai |
+| Băng Phách | Hiếm | +24,1 | +21,6 | Cả hai |
+| Xuyên Sơn | Hiếm | +21,2 | +23,0 | Cả hai |
+| Cửu Vĩ | Hiếm | +21,9 | +22,2 | Cả hai |
+| Địa Chấn | Hiếm | +21,3 | +22,4 | Cả hai |
+| Thủy Tiên | Hiếm | +22,2 | +21,2 | Cả hai |
+| Bão Tuyết | Hiếm | +22,4 | +20,3 | Cả hai |
+| Hắc Hỏa | Hiếm | +22,8 | +19,1 | Chiêu |
+| Vũ Anh | Hiếm | +18,2 | +23,3 | Nội tại |
+| Thạch Anh | Hiếm | +17,9 | +19,0 | Cả hai |
+| Hắc Lôi | Hiếm | +21,0 | +12,4 | Chiêu |
+| Mật Vương | Hiếm | +15,8 | +14,1 | Cả hai |
+| Thái Dương | Hiếm | +14,0 | +13,0 | Cả hai |
+| Độc Đằng | Thường | +24,2 | +23,6 | Cả hai |
+| Kim Ngân | Thường | +20,3 | +21,2 | Cả hai |
+| Nhiệt Tuyền | Thường | +20,5 | +18,1 | Cả hai |
+| San Hô | Thường | +17,9 | +20,5 | Cả hai |
+| Hàn Triều | Thường | +19,0 | +18,3 | Cả hai |
+| Hồng Liên | Thường | +18,0 | +17,2 | Cả hai |
+| Lục Bình | Thường | +16,1 | +17,4 | Cả hai |
+| Trúc Lâm | Thường | +16,7 | +16,6 | Cả hai |
+| Dung Nham | Thường | +17,0 | +16,2 | Cả hai |
+| Cổ Thụ | Thường | +15,7 | +17,5 | Cả hai |
+| Kẹo Bông | Thường | +14,8 | +15,8 | Cả hai |
+| Bạo Vũ | Thường | +17,4 | +12,0 | Chiêu |
+| Dạ Quang | Thường | +14,5 | +12,6 | Cả hai |
+| Yên Hà | Thường | +11,4 | +14,8 | Nội tại |
+| Diều Giấy | Thường | +11,2 | +13,8 | Cả hai |
+| Hàn Nguyệt | Cơ bản | +26,5 | +25,7 | Cả hai |
+| Thanh Diệp | Cơ bản | +21,5 | +19,5 | Cả hai |
+| Thương Hải | Cơ bản | +20,8 | +16,6 | Chiêu |
+| Lôi Vân | Cơ bản | +18,6 | +16,2 | Cả hai |
+| Xích Diễm | Cơ bản | +17,9 | +16,1 | Cả hai |
+| Thạch Sơn | Cơ bản | +16,8 | +16,1 | Cả hai |
+| Kim Quang | Cơ bản | +15,1 | +16,9 | Cả hai |
+| Dạ Ảnh | Cơ bản | +12,4 | +14,1 | Cả hai |
 
-Ít lợi nhất: Cổ Thụ, Địa Chấn, Lôi Vân. Nhiều lợi nhất: Kim Quang, Mộng Điệp, Thiên Túc.
+Ít lợi nhất: Thiên Túc, Diều Giấy, Thái Dương. Nhiều lợi nhất: Trân Châu, Hải Nguyệt, Ngọc Đao.
 
 ## 6. Khi mọi rồng đều tối đa
 
@@ -139,14 +139,14 @@ Trung bình: dồn Chiêu (5/2) **+14,5**, dồn nội tại (2/5) **+14,9**.
 
 | Độ hiếm | Trung bình | Thấp nhất | Cao nhất |
 | --- | ---: | ---: | ---: |
-| Cơ bản | 44,6% | 38,5% (Hàn Nguyệt) | 51,6% (Dạ Ảnh) |
-| Thường | 49,1% | 43,4% (Độc Đằng) | 59,7% (Diều Giấy) |
-| Hiếm | 47,7% | 40,4% (Trân Châu) | 56,0% (Thái Dương) |
-| Sử thi | 51,4% | 42,5% (Lưu Sa) | 56,9% (Mộng Điệp) |
-| Huyền thoại | 56,8% | 47,2% (Mặc Vũ) | 71,5% (Thiên Túc) |
-| Thần thoại | 62,2% | 57,5% (Lục Dực) | 66,8% (Tinh Hà) |
+| Cơ bản | 42,8% | 41,6% (Thương Hải) | 44,6% (Dạ Ảnh) |
+| Thường | 46,4% | 45,3% (Nhiệt Tuyền) | 47,1% (Yên Hà) |
+| Hiếm | 49,8% | 48,3% (Hắc Lôi) | 50,6% (Hải Nguyệt) |
+| Sử thi | 53,0% | 51,8% (Vá Mộng) | 53,6% (Lưu Ly) |
+| Huyền thoại | 57,2% | 56,6% (Mặc Vũ) | 57,9% (Lân Vũ) |
+| Thần thoại | 61,4% | 60,1% (Lục Dực) | 62,6% (Tinh Hà) |
 
-R² = 0,9014.
+R² = 0,9973.
 
 ## 7. Đầu tư gặp đầu tư
 
@@ -154,11 +154,11 @@ Hai đội ngẫu nhiên, khác nhau mức nâng cấp. 3000 trận mỗi ô, h�
 
 |  | 0★ | 5★ | 5★, 7 điểm | +, 8 điểm | ++, 9 điểm |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **0★** | – | 3 | 0 | 0 | 0 |
-| **5★** | 97 | – | 5 | 0 | 0 |
-| **5★, 7 điểm** | 100 | 95 | – | 12 | 3 |
-| **+, 8 điểm** | 100 | 100 | 88 | – | 27 |
-| **++, 9 điểm** | 100 | 100 | 97 | 73 | – |
+| **0★** | – | 2 | 0 | 0 | 0 |
+| **5★** | 98 | – | 1 | 0 | 0 |
+| **5★, 7 điểm** | 100 | 99 | – | 10 | 2 |
+| **+, 8 điểm** | 100 | 100 | 90 | – | 21 |
+| **++, 9 điểm** | 100 | 100 | 98 | 79 | – |
 
 ## 8. Độ khó đấu máy
 
@@ -166,23 +166,23 @@ Hai đội ngẫu nhiên, khác nhau mức nâng cấp. 3000 trận mỗi ô, h�
 
 |  | 0★ | 5★ | 5★, 7 điểm | +, 8 điểm | ++, 9 điểm |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Ác mộng I, đảo 1 | 0% | 5% | 48% | 92% | 97% |
-| Ác mộng I, đảo 4 | 1% | 8% | 60% | 94% | 98% |
-| Ác mộng I, đảo 7 | 0% | 7% | 61% | 96% | 99% |
-| Ác mộng II, đảo 1 | 0% | 0% | 20% | 75% | 90% |
-| Ác mộng II, đảo 4 | 0% | 2% | 27% | 72% | 89% |
-| Ác mộng II, đảo 7 | 0% | 0% | 20% | 65% | 92% |
-| Ác mộng III, đảo 1 | 0% | 0% | 4% | 30% | 57% |
-| Ác mộng III, đảo 4 | 0% | 0% | 3% | 25% | 52% |
-| Ác mộng III, đảo 7 | 0% | 0% | 2% | 15% | 48% |
-| Cự Long nổi cuồng | 6% | 7% | 10% | 14% | 16% |
-| Cự Long, phần máu bào mỗi lượt | 18% | 23% | 30% | 38% | 43% |
-| Tháp, tầng leo tới trong một lượt | 20 | 24 | 28 | 30 | 32 |
+| Ác mộng I, đảo 1 | 0% | 1% | 48% | 94% | 98% |
+| Ác mộng I, đảo 4 | 0% | 2% | 60% | 95% | 99% |
+| Ác mộng I, đảo 7 | 0% | 6% | 69% | 96% | 100% |
+| Ác mộng II, đảo 1 | 0% | 0% | 13% | 67% | 85% |
+| Ác mộng II, đảo 4 | 0% | 0% | 29% | 69% | 89% |
+| Ác mộng II, đảo 7 | 0% | 0% | 27% | 72% | 92% |
+| Ác mộng III, đảo 1 | 0% | 0% | 1% | 13% | 35% |
+| Ác mộng III, đảo 4 | 0% | 0% | 1% | 23% | 40% |
+| Ác mộng III, đảo 7 | 0% | 0% | 3% | 21% | 54% |
+| Cự Long nổi cuồng | 5% | 7% | 11% | 14% | 16% |
+| Cự Long, phần máu bào mỗi lượt | 18% | 23% | 35% | 43% | 49% |
+| Tháp, tầng leo tới trong một lượt | 20 | 24 | 29 | 32 | 34 |
 | Trùm đảo 1, đội cùng cấp | 100% | 100% | 100% | 100% | 100% |
 | Trùm đảo 3, đội cùng cấp | 100% | 100% | 100% | 100% | 100% |
-| Trùm đảo 5, đội cùng cấp | 81% | 99% | 100% | 100% | 100% |
-| Trùm đảo 7, đội cùng cấp | 88% | 100% | 100% | 100% | 100% |
-| Trùm đảo 8, đội cùng cấp | 85% | 100% | 100% | 100% | 100% |
+| Trùm đảo 5, đội cùng cấp | 79% | 98% | 100% | 100% | 100% |
+| Trùm đảo 7, đội cùng cấp | 87% | 100% | 100% | 100% | 100% |
+| Trùm đảo 8, đội cùng cấp | 84% | 100% | 100% | 100% | 100% |
 
 ## 9. Thức tỉnh
 
@@ -190,16 +190,16 @@ Số điểm phần trăm thắng tăng thêm của mỗi nhánh.
 
 | Rồng | Nhánh một |  | Nhánh hai |  |
 | --- | ---: | ---: | ---: | ---: |
-| Tinh Hà | Thiên Thể | +1,6 | Hộ Vệ | +6,6 |
-| Kiếm Hào | Cuồng Kiếm | +6,7 | Thủ Kiếm | +8,2 |
-| Cổ Thụ | Rễ Trói | +2,7 | Tán Che | +16,7 |
-| Lạc Hồng | Trống Trận | −5,8 | Trống Hội | +7,0 |
-| Hỏa Phụng | Lửa Thiêng | +14,7 | Niết Bàn | +10,3 |
-| Cửu Vĩ | Hồ Yêu | +9,5 | Hồ Tiên | +4,2 |
-| Thang Vân | Mùa Vàng | −0,6 | Mùa Nước | +6,3 |
-| Mặc Vũ | Cuồng Thảo | +7,1 | Thủy Mặc | +3,2 |
-| Lục Dực | Thiên Phạt | +4,8 | Thiên Hộ | +5,1 |
-| Lân Vũ | Lôi Kỵ | +6,8 | Cam Lộ | +5,0 |
-| Lưỡng Nghi | Viêm Chủ | +6,6 | Hàn Chủ | +3,7 |
-| Cổ Sương | Tuyết Lở | +7,6 | Cổ Sơn | +5,9 |
-| Lưu Sa | Hỏa Châm | +7,4 | Sa Vương | +7,0 |
+| Tinh Hà | Thiên Thể | +8,1 | Hộ Vệ | +8,6 |
+| Kiếm Hào | Cuồng Kiếm | +6,6 | Thủ Kiếm | +7,1 |
+| Cổ Thụ | Rễ Trói | +6,6 | Tán Che | +14,0 |
+| Lạc Hồng | Trống Trận | +5,2 | Trống Hội | +8,0 |
+| Hỏa Phụng | Lửa Thiêng | +8,0 | Niết Bàn | +6,9 |
+| Cửu Vĩ | Hồ Yêu | +8,8 | Hồ Tiên | +6,8 |
+| Thang Vân | Mùa Vàng | +9,5 | Mùa Nước | +8,1 |
+| Mặc Vũ | Cuồng Thảo | +6,7 | Thủy Mặc | +8,7 |
+| Lục Dực | Thiên Phạt | +8,2 | Thiên Hộ | +7,0 |
+| Lân Vũ | Lôi Kỵ | +9,6 | Cam Lộ | +8,0 |
+| Lưỡng Nghi | Viêm Chủ | +8,5 | Hàn Chủ | +8,7 |
+| Cổ Sương | Tuyết Lở | +8,8 | Cổ Sơn | +8,2 |
+| Lưu Sa | Hỏa Châm | +7,0 | Sa Vương | +7,8 |

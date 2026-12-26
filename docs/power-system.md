@@ -75,6 +75,21 @@ Mỗi hệ một kiểu, ghép từ tranh hiệu ứng đã vẽ sẵn trong gam
 
 Rồng hai hệ có thêm hạt màu của hệ thứ hai. Để nhẹ máy: vẽ bằng canvas 2D, độ nét tối đa 1,5 lần, mảnh tranh và quầng sáng dựng sẵn một lần, không quá 150 hạt. Máy vẽ chậm hơn 40 khung mỗi giây thì tự giảm độ nét và bớt nửa số hạt. Bật "giảm chuyển động" thì chỉ hiện cảnh tĩnh.
 
+## Kết quả cân bằng, trước và sau
+
+Số đầy đủ ở [`ket-qua-can-bang.md`](ket-qua-can-bang.md). Mức lệch là trung bình mỗi rồng cách đường độ hiếm của nó bao nhiêu điểm phần trăm thắng.
+
+| | Trước | Sau |
+| --- | ---: | ---: |
+| Mức lệch khi chưa nâng gì | 1,48 | 0,38 |
+| Mức lệch khi tất cả tối đa (++, 9 điểm Tinh thông) | 5,12 | 0,67 |
+| Con lệch nhất khi tối đa | Thiên Túc +16,3 | Tinh Hà +2,1 |
+| Độ thẳng R² khi tối đa | 0,90 | 0,997 |
+| Đội 3 con đỡ đòn, xếp tùy ý | 78% thắng | khoảng 52% |
+| Đội 3 con hỗ trợ, xếp tùy ý | 30% thắng | khoảng 47% |
+
+Còn chưa đều: lợi ích của từng hướng học vẫn khác nhau (có con thêm 10 điểm, có con thêm 28 điểm) khi chỉ một mình nó được học. Ưu tiên đường cuối game thẳng nên chấp nhận chỗ này.
+
 ## Bản lưu
 
 Rồng lưu thêm `sa` (sao), `bc` (bậc), `kc` (cấp Chiêu), `kn` (cấp nội tại). Bản lưu cũ không có bốn ô này thì coi là 0, không cần chuyển đổi và không mất gì. Mã đội 18 và 32 ký tự cũ vẫn đọc được.
