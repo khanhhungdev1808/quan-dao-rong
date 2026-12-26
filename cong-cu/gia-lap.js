@@ -3,6 +3,8 @@
 //   node cong-cu/gia-lap.js rong         tỉ lệ thắng của từng rồng, chưa nâng gì
 //   node cong-cu/gia-lap.js can [vòng]   tự chỉnh CB.rieng tới khi mỗi con nằm đúng đường độ hiếm của nó, ghi thẳng vào can-bang.js
 //   node cong-cu/gia-lap.js canvai       tự chỉnh hệ số của sáu vai, ghi vào can-bang.js. Chạy trước `can`
+//   node cong-cu/gia-lap.js cantt        tự chỉnh CB.tinhThong.rieng để học kỹ năng có ích ngang nhau và cuối game vẫn đúng đường độ hiếm. Chạy sau `can`. `cantt 3 cuoi`: chỉ chỉnh phần cuối game
+//   node cong-cu/gia-lap.js canthuc      tự chỉnh CB.thucTinh.rieng để hai nhánh thức tỉnh đều đáng chọn
 //   node cong-cu/gia-lap.js tt           lợi ích của Tinh thông với từng rồng
 //   node cong-cu/gia-lap.js kho          độ khó của ải, trùm, tháp với các mức đội
 const { Worker, isMainThread, parentPort } = require('worker_threads'), fs = require('fs'), path = require('path'), os = require('os');
@@ -32,7 +34,7 @@ const VIEC = {
   muc: ({ n, a, b }) => { let w = 0; for (let i = 0; i < n; i++) w += danh(xep(boc(), () => a), xep(boc(), () => b)) === 0; return { x: [w, n] }; },
   may: ({ n, loai, x, o, lv = 20 }) => { let w = 0, s = 0; for (let i = 0; i < n; i++) { const a = xep(boc(), () => ({ ...o, lv })); if (loai === 'ai' || loai === 'ac') { const f = loai === 'ai' ? X.stageFoe(...x) : X.acMong(...x); w += danh(a, f.u, { phang: 'dich', cong: true, vung: f.vung, may: [{}, { khon: loai === 'ac' ? .95 : .5 + x[0] * .06 }] }) === 0; } if (loai === 'trum') { const tr = T6.tao({ a, b: [X.trumTuan(...x)], phang: 'dich', cong: true, hat: hat(), so: { vongMax: X.RAID_R, kietVong: 99 } }); T6.danhHet(tr, [{}, { khon: .9 }]); const u = tr.u.find(u => u.s); s += (u.max - u.hp) / u.max; } if (loai === 'thap') { let d = a.map(y => ({ ...y, ti: 1 })), f = 1; for (; f < 200; f++) { const F = X.thapFoe(f), tr = T6.tao({ a: d, b: F.u, hat: hat(), phang: 'dich', cong: true, vung: F.vung }); if (T6.danhHet(tr, [{}, { khon: .85 }]) !== 0) break; d = d.map((y, q) => ({ ...y, ti: tr.u[q].hp / tr.u[q].max })).filter(y => y.ti > 0); } s += f - 1; } } return { x: [w || s, n] }; },
 };
-if (!isMainThread) { parentPort.on('message', ({ id, v, o, rieng }) => { if (rieng) for (const k in rieng) KN[k].cs = rieng[k]; parentPort.postMessage({ id, r: VIEC[v](o) }); }); } else {
+if (!isMainThread) { parentPort.on('message', ({ id, v, o, rieng }) => { if (rieng?._tt) CB.tinhThong.rieng = rieng._tt; if (rieng?._th) CB.thucTinh.rieng = rieng._th; if (rieng) for (const k in rieng) if (KN[k]) KN[k].cs = rieng[k]; parentPort.postMessage({ id, r: VIEC[v](o) }); }); } else {
 
 const SL = Math.max(1, Math.min(8, os.cpus().length)), TH = Array.from({ length: SL }, () => new Worker(__filename)), cho = new Map(); let sid = 0, tay = TH.map(() => 0);
 TH.forEach((t, i) => t.on('message', m => { tay[i]--; cho.get(m.id)(m.r); cho.delete(m.id); })); TH.forEach(t => t.on('error', e => { console.error(e); process.exit(1); }));
@@ -59,15 +61,27 @@ const canVai = async vong => { const VL = Object.keys(VAI), F = Object.fromEntri
   const f = path.join(__dirname, '..', 'can-bang.js'); let t = fs.readFileSync(f, 'utf8'); for (const v of VL) t = t.replace(new RegExp(`(    ${v}: \\{ mau: )[\\d.]+(, danh: )[\\d.]+`), (_, a, b) => a + (CB.vai[v].mau * F[v]).toFixed(3) + b + (CB.vai[v].danh * F[v]).toFixed(3)); fs.writeFileSync(f, t); };
 
 const MUC = [['0★', {}], ['5★', { sa: 5 }], ['5★, 7 điểm', { sa: 5, kc: 4, kn: 3 }], ['+, 8 điểm', { sa: 5, bc: 1, kc: 5, kn: 3 }], ['++, 9 điểm', { sa: 5, bc: 2, kc: 5, kn: 4 }]];
-const doTT = async (n, L = [{}, { kc: 5, kn: 2 }, { kc: 2, kn: 5 }], nen = {}) => { const D = await Promise.all(BK.map(k => gui('tt', { n, k, L, nen }))); return BK.map((k, i) => { const w = L.map((_, q) => pt(D[i][q])); return { k, nen: w[0], c: w[1] - w[0], p: w[2] - w[0] }; }); };
+const doTT = async (n, L = [{}, { kc: 5, kn: 2 }, { kc: 2, kn: 5 }], nen = {}, rieng) => { const D = await Promise.all(BK.map(k => gui('tt', { n, k, L, nen }, rieng))); return BK.map((k, i) => { const w = L.map((_, q) => pt(D[i][q])); return { k, nen: w[0], c: w[1] - w[0], p: w[2] - w[0] }; }); };
 const inTT = L => { const tb = f => L.reduce((s, x) => s + x[f], 0) / L.length, lc = f => Math.sqrt(L.reduce((s, x) => s + (x[f] - tb(f)) ** 2, 0) / L.length); console.log(`Chiêu 5, nội tại 2: +${pc(tb('c'))} (lệch chuẩn ${pc(lc('c'))}); Chiêu 2, nội tại 5: +${pc(tb('p'))} (${pc(lc('p'))})`); for (const f of ['c', 'p']) { const M = [...L].sort((a, b) => a[f] - b[f]); console.log(f === 'c' ? 'Chiêu' : 'Nội tại', 'thấp:', M.slice(0, 8).map(x => `${x.k} ${pc(x[f])}`).join(', '), '| cao:', M.slice(-8).reverse().map(x => `${x.k} ${pc(x[f])}`).join(', ')); } };
+// 1% máu và sức đánh đáng khoảng 0,7 điểm % thắng (một bậc hiếm là 5% và 3,5 điểm)
+const DICHTT = 17, DICHTH = 8, MOIDIEM = .01 / .7, kepTT = x => Math.round(Math.max(0, Math.min(.045, x)) * 1000) / 1000, dongDL = (R, f) => { const L = Object.entries(R).filter(([, v]) => v.some(x => x)).map(([k, v]) => `${k.includes('-') ? `'${k}'` : k}: [${v.join(', ')}]`), h = []; for (let i = 0; i < L.length; i += f) h.push('      ' + L.slice(i, i + f).join(', ') + ','); return h.join('\n'); };
+const ghiTT = R => { const f = path.join(__dirname, '..', 'can-bang.js'), s = fs.readFileSync(f, 'utf8'); fs.writeFileSync(f, s.replace(/    rieng: \{\n(?:      .*\n)*    \},\n  \},/, `    rieng: {\n${dongDL(R, 6)}\n    },\n  },`)); };
+const canTT = async (vong, cuoi) => { const Q = Object.fromEntries(BK.map(k => [k, [...(CB.tinhThong.rieng[k] || [0, 0])]]));
+  // chặng một: dồn Chiêu hay dồn nội tại đều được thêm chừng DICHTT điểm. Chặng hai: khi tất cả tối đa thì con nào cũng về đúng đường độ hiếm
+  for (let v = 0; v < (cuoi ? 0 : vong); v++) { const L = await doTT(1500, undefined, {}, { _tt: Q }); console.log(`— chặng một, vòng ${v + 1}`); inTT(L); for (const x of L) { const a = MOIDIEM * (DICHTT - x.c), b = MOIDIEM * (DICHTT - x.p), q = Q[x.k]; q[0] = kepTT(q[0] + .85 * (5 * a - 2 * b) / 21); q[1] = kepTT(q[1] + .85 * (5 * b - 2 * a) / 21); } ghiTT(Q); }
+  for (let v = 0; v <= vong; v++) { const q = await doRong(v < vong ? 60000 : 100000, { sa: 5, bc: 2, kc: 5, kn: 4 }, { _tt: Q }, DOC); console.log(`— chặng hai, vòng ${v + 1}`); inRong(q); if (v < vong) { for (const x of q.L) { const t = Q[x.k], can = -MOIDIEM * x.lech * .9; const d = can / 9; const c0 = t[0], p0 = t[1]; t[0] = kepTT(c0 + d); t[1] = kepTT(p0 + (can - (t[0] - c0) * 5) / 4); } ghiTT(Q); } }
+  const L = await doTT(2000, undefined, {}, { _tt: Q }); console.log('— kiểm lại chặng một'); inTT(L); };
+const canThuc = async vong => { const Q = Object.fromEntries(Object.keys(THUC).map(k => [k, [...(CB.thucTinh.rieng[k] || [CB.thucTinh.them, CB.thucTinh.them])]])); for (let v = 0; v <= vong; v++) { const D = await Promise.all(Object.keys(THUC).map(k => gui('tt', { n: 4000, k, L: [{}, { th: 'a' }, { th: 'b' }] }, { _th: Q }).then(d => [k, pt(d[1]) - pt(d[0]), pt(d[2]) - pt(d[0])]))); console.log(D.map(([k, a, b]) => `${k} ${pc(a)}/${pc(b)} [${Q[k]}]`).join(' | ')); if (v < vong) for (const [k, ...x] of D) x.forEach((w, i) => { Q[k][i] = Math.round(Math.max(.01, Math.min(.25, Q[k][i] + .9 * MOIDIEM * (DICHTH - w))) * 100) / 100; }); }
+  const f = path.join(__dirname, '..', 'can-bang.js'), s = fs.readFileSync(f, 'utf8'); fs.writeFileSync(f, s.replace(/(thucTinh: \{ them: [.\d]+, rieng: )\{[^}]*\}/, (_, a) => a + `{ ${Object.entries(Q).map(([k, v]) => `${k.includes('-') ? `'${k}'` : k}: [${v.join(', ')}]`).join(', ')} }`)); };
 const doKho = async n => { const K = {}; const J = (t, loai, x, lv) => Promise.all(MUC.map(([, o]) => gui('may', { n, loai, x, o, lv }).then(r => r.x[0] / r.x[1]))).then(r => { K[t] = r; }); await Promise.all([...[0, 2, 4, 6, 7].map(i => J(`Trùm đảo ${i + 1}, đội cùng cấp`, 'ai', [i, 4], X.stageFoe(i, 4).lv)), ...[0, 1, 2].flatMap(c => [0, 3, 6].map(i => J(`Ác mộng ${'I'.repeat(c + 1)}, đảo ${i + 1}`, 'ac', [i, c]))), J('Cự Long, phần máu bào mỗi lượt', 'trum', ['lua', 20]), J('Cự Long nổi cuồng', 'trum', ['lua', 20, undefined, 1]), J('Tháp, tầng leo tới trong một lượt', 'thap', null)]); return K; };
 
 const chinh = async () => {
-  const [lenh = 'tatca', a1] = process.argv.slice(2), t0 = Date.now();
+  const [lenh = 'tatca', a1, a2] = process.argv.slice(2), t0 = Date.now();
   if (lenh === 'rong') inRong(await doRong(+a1 || 60000));
   else if (lenh === 'can') await can(+a1 || 7);
   else if (lenh === 'canvai') await canVai(+a1 || 5);
+  else if (lenh === 'cantt') await canTT(+a1 || 4, a2 === 'cuoi');
+  else if (lenh === 'canthuc') await canThuc(+a1 || 4);
   else if (lenh === 'tt') inTT(await doTT(+a1 || 2500));
   else if (lenh === 'kho') { const K = await doKho(+a1 || 300); console.log(MUC.map(m => m[0]).join(' | ')); for (const t in K) console.log(t, K[t].map(x => t.startsWith('Tháp') ? pc(x) : pc(x * 100, 0) + '%').join(' | ')); }
   else {

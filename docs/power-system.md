@@ -19,10 +19,10 @@ Vì vậy nhánh này **không viết lại từ đầu** mà giữ khung cũ (c
 ## Công thức
 
 ```
-sức mạnh = nền độ hiếm × (1 + 3% × sao) × (1 + 8% × bậc) × (1 + 5% nếu thức tỉnh) × hệ số riêng
+sức mạnh = nền độ hiếm × (1 + 3% × sao) × (1 + 8% × bậc) × (1 + thức tỉnh) × (1 + thể chất Tinh thông) × hệ số riêng
 ```
 
-Nhân cho cả máu lẫn sức đánh. Tinh thông không nằm ở đây mà làm chính kỹ năng mạnh lên.
+Nhân cho cả máu lẫn sức đánh. Tinh thông chủ yếu làm chính kỹ năng mạnh lên; phần thể chất chỉ bù cho con lên cấp kỹ năng mà ít lợi.
 
 - **Nền độ hiếm** tăng đều một bước mỗi bậc, từ Cơ bản tới Thần thoại. Rồng ra sau thuộc độ hiếm cao hơn nên mạnh hơn khi đầu tư như nhau.
 - **Hệ số riêng** (`CB.rieng`) bù cho bộ kỹ năng mạnh yếu khác nhau, để mỗi con đứng đúng trên đường của độ hiếm mình. Người chơi không thấy số này.
@@ -44,16 +44,30 @@ Nhân cho cả máu lẫn sức đánh. Tinh thông không nằm ở đây mà l
 ## Tinh thông
 
 - 7 điểm khi đạt cấp 20, mỗi bậc thêm 1, tối đa 9. Có 10 cấp để học nên luôn phải chọn hướng.
-- Mỗi cấp +8% cho các con số của kỹ năng. Nội tại không có con số thì +1,5% máu và sức đánh.
+- Mỗi cấp +8% cho các con số của kỹ năng.
+- **Thể chất** (`CB.tinhThong.rieng`): mỗi cấp Chiêu hoặc nội tại thêm một ít máu và sức đánh, tùy con. Bộ kỹ năng nào lên cấp ít lợi thì được bù nhiều hơn, để học con nào cũng đáng. Số này ghi rõ trong màn Tinh thông và không bao giờ âm.
 - Cấp 3 và cấp 5 mở một hiệu ứng riêng của từng con. Lời mô tả trong game viết ra từ dữ liệu nên luôn khớp số thật.
 
 ### Hiệu ứng khi đạt mốc
 
 Mỗi hệ một kiểu, ghép từ tranh hiệu ứng đã vẽ sẵn trong game (`fx/`, `hu/`, `vong/`). Không vẽ lại rồng. Ba chỗ dùng:
 
-1. **Lúc mở mốc:** cảnh riêng của hệ quanh con rồng. Cấp 5 lớn hơn cấp 3.
-2. **Mốc kích hoạt trong trận:** ký hiệu và hạt của hệ bùng lên ở con đó, kèm tên mốc.
-3. **Chiêu đã học cấp 5:** có thêm lớp hiệu ứng mở màn, nhìn là biết đã luyện tới đỉnh.
+1. **Lúc mở mốc:** cả màn hình là cảnh riêng của hệ. Cảnh tan thì hào quang riêng của con rồng hiện lại. Bấm vào màn hình để bỏ qua đoạn đầu; vào Tinh thông bấm "Xem lại" để xem lần nữa. Lên bậc + và ++ cũng dùng cảnh này, kèm vòng sáng của bậc.
+2. **Mốc kích hoạt trong trận:** ký hiệu của hệ bùng lên quanh con đó, kèm tên mốc. Một con cách nhau ít nhất 0,9 giây để không rối mắt, và không làm trận chậm lại.
+3. **Chiêu đã học cấp 5:** dải tên Chiêu viền vàng, sau đó cảnh lớn của hệ mở ra sau lưng con ra đòn.
+
+| Hệ | Nhịp | Cấp 3 | Cấp 5 thêm |
+| --- | --- | --- | --- |
+| Lửa | Bung mạnh rồi vỗ | Đôi cánh phượng mở ra, lửa liếm dưới chân | Vầng lửa nổ, bốn cột lửa phụt lên lần lượt |
+| Băng | Đứng hình một nhịp rồi vỡ | Hai cụm tinh thể đâm lên, sao băng nổ, tuyết rơi | Vòm băng khép trên đầu, thêm hai cụm phía trước |
+| Cây | Chậm và êm | Dây leo vươn, hoa lá bung | Cây hoa đào mọc và xòe tán, cánh hoa rơi như mưa |
+| Đất | Rung mạnh dần | Đá nhọn trồi lên, đất đá văng | Bốn bia đá cổ bay lên, chữ khắc sáng dần |
+| Sấm | Giật cục | Mây dông kéo tới, hai nhát sét, hồ quang chạy dưới chân | Sáu nhát sét dồn dập, màn hình chớp theo |
+| Nước | Cuộn vào | Sóng lớn ôm lấy rồng, gợn nước lan | Ba con cá chép nhảy vòng cung |
+| Ánh sáng | Trang nghiêm | Đĩa sáng hạ xuống, tia tỏa đều | Đôi cánh vàng mở chậm, lông vũ rơi |
+| Bóng tối | Rình rồi vồ | Trăng máu dâng sau rừng gai, một nhát vuốt, dơi túa ra | Nhát vuốt thứ hai, đàn dơi đông gấp đôi |
+
+Rồng hai hệ có thêm hạt màu của hệ thứ hai. Để nhẹ máy: vẽ bằng canvas 2D, độ nét tối đa 1,5 lần, mảnh tranh và quầng sáng dựng sẵn một lần, không quá 150 hạt. Máy vẽ chậm hơn 40 khung mỗi giây thì tự giảm độ nét và bớt nửa số hạt. Bật "giảm chuyển động" thì chỉ hiện cảnh tĩnh.
 
 ## Bản lưu
 
@@ -64,7 +78,8 @@ Rồng lưu thêm `sa` (sao), `bc` (bậc), `kc` (cấp Chiêu), `kn` (cấp n�
 | Lệnh | Việc |
 | --- | --- |
 | `node cong-cu/dong-goi.js` | Gắn mã phiên bản, ghi `tep.json`. Chạy trước mỗi commit có đổi tệp game |
-| `node cong-cu/gia-lap.js` | Giả lập và ghi bảng kết quả |
+| `node cong-cu/gia-lap.js` | Giả lập và ghi bảng kết quả, khoảng 15 phút |
+| `node cong-cu/gia-lap.js canvai`, `can`, `cantt`, `canthuc` | Tự chỉnh hệ số vai, từng con, Tinh thông, thức tỉnh. Chạy theo thứ tự này |
 | `node cong-cu/kiem-tra.js` | Kiểm tra luật trận, bản mô tả, mã đội |
 
 ## Quyết định tự chọn khi không hỏi được
@@ -72,3 +87,5 @@ Rồng lưu thêm `sa` (sao), `bc` (bậc), `kc` (cấp Chiêu), `kn` (cấp n�
 1. **Tên tác giả commit.** Lịch sử chỉ có "Claude" nên không lấy được tên từ đó. Dùng tài khoản chủ repo `khanhhungdev1808` với địa chỉ noreply của GitHub.
 2. **Giữ hệ thống đã có** thay vì viết mới song song.
 3. **Không thêm bậc thứ ba.** Yêu cầu nêu "Thần Thoại, +, ++" và người chơi cũ đang có dữ liệu theo đúng hai bậc này.
+4. **Đổi bốn mốc quá mạnh.** Giả lập cho thấy "vào trận được 1 Nộ" một mình đáng 17 đến 22 điểm phần trăm thắng, gấp ba mốc khác. Nghìn chân chạy trước (Thiên Túc) và Gió lên sớm (Diều Giấy) đổi thành được Nhanh 2 vòng; Bình minh (Thái Dương) thành khiên 10%; Cánh bướm thứ ba (Mộng Điệp) thành đánh thêm 35% sức đánh. Mười mốc khác giảm con số.
+5. **Thức tỉnh không còn cố định 5%.** Có nhánh trước đây chọn xong lại yếu đi (Trống Trận của Lạc Hồng, Mùa Vàng của Thang Vân). Giờ mỗi nhánh có số riêng, ghi trong màn chọn nhánh.
