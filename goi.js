@@ -79,5 +79,6 @@ const GOI = {
 };
 const layTranh = (() => {
   const T = {}, tai = u => T[u] ??= (async () => { const i = new Image(); i.src = u; await i.decode(); return i; })().catch(e => { delete T[u]; throw e; });
-  return async f => { const g = GOI[f]; if (!g) return tai(`hu/${f}.webp`); const [t, x, y, w, h] = g, m = await tai(`hu/goi/${t}.webp`), v = document.createElement('canvas'); v.width = w; v.height = h; v.getContext('2d').drawImage(m, x, y, w, h, 0, 0, w, h); return v; };
+  // nhanh: dùng trong trận, giải nén chạy nền rồi mới giao
+  return async (f, nhanh) => { const g = GOI[f]; if (!g) { if (nhanh && self.createImageBitmap) { const r = await fetch(`hu/${f}.webp`); if (!r.ok) throw 0; return createImageBitmap(await r.blob()); } return tai(`hu/${f}.webp`); } const [t, x, y, w, h] = g, m = await tai(`hu/goi/${t}.webp`), v = document.createElement('canvas'); v.width = w; v.height = h; v.getContext('2d').drawImage(m, x, y, w, h, 0, 0, w, h); return v; };
 })();
