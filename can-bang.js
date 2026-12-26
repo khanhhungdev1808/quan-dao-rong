@@ -1,0 +1,128 @@
+// ============================================================================
+// CÂN BẰNG: mọi con số về sức mạnh nằm trong tệp này. Sửa xong chạy: node cong-cu/gia-lap.js
+// Giải thích thiết kế: docs/power-system.md. Bảng kết quả giả lập: docs/ket-qua-can-bang.md
+// ============================================================================
+const CB = {
+  // ---------- Đường sức mạnh. Lực chiến = nền độ hiếm × sao × bậc × thức tỉnh × tinh thông, nhân cho cả máu lẫn sức đánh
+  // -1 Cơ bản, 0 Thường, 1 Hiếm, 2 Sử thi, 3 Huyền thoại, 4 Thần thoại
+  doHiem: { nen: { '-1': 1, 0: 1.04, 1: 1.08, 2: 1.13, 3: 1.19, 4: 1.26 } },
+  // Mỗi sao thêm `them`. gia[i] = [vàng, Tinh thể Sương] để lên sao thứ i + 1; một rồng trùng giống thay cho toàn bộ tinh thể
+  sao: { toiDa: 5, them: .03, gia: [[500, 1], [1000, 2], [2000, 3], [3500, 4], [5000, 5]] },
+  // Đủ sao và đủ cấp thì lên + rồi ++. trungThay: mỗi rồng trùng giống thay được mấy tinh thể
+  bac: { toiDa: 2, them: .08, gia: [[10000, 8], [25000, 14]], trungThay: 2 },
+  thucTinh: { them: .05, vang: 5000, tinhThe: 5 },
+  // Mỗi cấp rồng: máu và sức đánh tăng bao nhiêu so với cấp 1
+  cap: { mau: .09, danh: .07 },
+  lucChien: { goc: 1600, moiCapTT: .02 },
+  // Vàng nhận lại khi thả hoặc hợp nhất một rồng
+  tha: { goc: 60, moiCap: 25 },
+
+  // ---------- Tinh thông kỹ năng. Chiêu và nội tại mỗi bên toiDa cấp, mỗi cấp mạnh thêm moiCap; tới các cấp trong `moc` thì mở hiệu ứng
+  // theChat: nội tại không có con số để tăng thì mỗi cấp thêm chừng này máu và sức đánh
+  // Điểm: từ cấp tuCap, cứ capMoiDiem cấp được 1 điểm, tối đa diemToiDa; mỗi bậc thêm diemMoiBac
+  tinhThong: { moiCap: .08, toiDa: 5, moc: [3, 5], theChat: .015, tuCap: 8, capMoiDiem: 2, diemToiDa: 7, diemMoiBac: 1, gia: [200, 400, 800, 1200, 2000], hocLai: 1000 },
+
+  // ---------- Vai trò: nhân vào máu, sức đánh, phòng thủ
+  vai: {
+    dodon: { mau: 1.30, danh: .88, thu: 1.20 },
+    dausi: { mau: 1.04, danh: .92, thu: 1.00 },
+    satthu: { mau: 0.94, danh: 1.11, thu: .90 },
+    phapsu: { mau: .86, danh: .98, thu: .90 },
+    khongche: { mau: 0.95, danh: 0.95, thu: .95 },
+    hotro: { mau: 1.05, danh: 1.05, thu: 1.00 },
+  },
+  // ---------- Luật trận. can, xa: sức đánh thường; che: hàng sau còn người chắn; voi: cận chiến đứng sau; khac: số mũ của khắc hệ; nhon: hồi máu lần hai trong vòng; kiet: kiệt sức từ vòng kietVong
+  tran: { noMo: 2, noMax: 4, noGia: 4, tangMax: 2, can: .5, xa: .44, che: .75, voi: .7, khac: .65, chimang: .08, chimangX: 1.5, khienMax: .5, nhon: .5, nhonKiet: .5, mau: .95, kietVong: 10, kiet: .06, vongMax: 30 },
+  tranNguoi: {}, // chỗ khác đi khi đấu đội bạn bè
+
+  // ---------- Hệ số riêng của từng rồng: bù cho bộ kỹ năng mạnh yếu khác nhau, để mỗi con đứng đúng đường của độ hiếm. gia-lap.js can tự tìm
+  rieng: {
+    lua: 1.02, bang: 1.037, cay: .997, dat: 1.025, sam: 1.142, nuoc: 1.042,
+    quang: .96, am: 1.139, 'cay-lua': 1.039, 'lua-bang': .915, 'dat-lua': .99, 'nuoc-lua': .893,
+    'nuoc-bang': 1.093, 'dat-cay': 1.028, 'cay-sam': 1.152, 'cay-nuoc': 1.064, 'quang-cay': .964, 'am-cay': 1.015,
+    'dat-nuoc': 1.009, 'sam-nuoc': .877, 'quang-lua': .992, 'lua-am': 1.034, 'bang-cay': .986, 'bang-dat': .987,
+    'sam-bang': 1.042, 'am-bang': 1.018, 'dat-sam': .909, 'dat-am': .929, 'am-sam': 1.11, 'nuoc-quang': .972,
+    'lua-sam': 1.002, 'sam-quang': .992, 'bang-quang': .986, 'dat-quang': 1.089, 'am-nuoc': 1.002, 'am-quang': .999,
+    truclam: .979, keobong: 1.043, dieugiay: .958, vuanh: 1, hainguyet: 1.151, xuyenson: .891,
+    cuuvi: 1.011, sonquan: .967, kiemhao: .968, luuly: .969, vamong: .974, hoaphung: 1.097,
+    lachong: .982, tinhha: .928, matvuong: .997, ngocdao: .929, mongdiep: .939, thientuc: 1.029,
+    thangvan: .953, macvu: .943, lucduc: .972, lanvu: .985, luongnghi: .979, cosuong: .997,
+    luusa: .963,
+  },
+
+  // ---------- Độ khó: hệ số nhân máu và sức đánh của đối thủ máy
+  doKho: {
+    ai: [[0.55,0.6,0.7,0.72,0.74],[0.928,0.908,0.816,0.745,0.724],[1.131,0.919,1.071,1.03,1.273],[1.008,1.008,1.008,1.06,1.029],[1.192,1.129,1.171,1.139,1.224],[1.049,1.028,1.018,1.018,1.185],[1.079,1.027,1.048,1.09,1.216],[0.935,0.925,0.925,0.946,1.038]],
+    tinhAnh: [1.011,1.105,1.053,1.063,1.063,1.063,1.084,0.99],
+    acMong: [[1.538,1.318,1.565,1.264,1.408,1.25,1.399,1.192],[1.61,1.403,1.628,1.318,1.506,1.291,1.479,1.246],[1.807,1.524,1.852,1.515,1.695,1.421,1.596,1.327]],
+    thap: [.645, .645], thapTuTang: 25, thapMoiTang: .03,
+    thuThach: [.8, .94, 1.06],
+    trumMau: 40, trumDanh: 1, trumHe: { lua: 1.2, sam: .95, am: .9, bang: 1, dat: .5, quang: 1, nuoc: 1.15, cay: .8 }, cuong: [1.8, 1.4],
+  },
+};
+// ---------- Bốn mốc Tinh thông của từng rồng: Chiêu cấp 3, Chiêu cấp 5, nội tại cấp 3, nội tại cấp 5
+// Mỗi mốc: [tên, khi, phần còn lại]. Ý nghĩa của khi, neu, lam xem ở ky-nang.js và bảng VIEC trong tran6.js. Lời mô tả trong game viết ra từ chính các số này
+const _tt = (e, n = 1) => [['tt', e, 1, n]], _m = (v, ...a) => [[v, ...a]];
+CB.moc = {
+  lua: [['Gió thổi lửa', 'chieutrung', { neu: ['chay'], lam: _m('keo', 'chay', 1) }], ['Biển lửa vô tận', 'gay', { neu: ['chieu', 'chay'], x: 1.35 }], ['Hơi nóng', 'trung', { tile: .35, lam: _tt('chay') }], ['Máu rồng sôi', 'gay', { neu: ['nuamau'], x: 1.25 }]],
+  bang: [['Trăng khuyết', 'chieutrung', { tile: .5, lam: _tt('cham') }], ['Băng vỡ', 'gay', { neu: ['chieu', 'cham'], x: 1.4 }], ['Áo trăng', 'motran', { lam: _m('khien', .15, 'minh') }], ['Trăng lạnh chạm tay', 'bitrung', { tile: .25, moivong: 1, lam: _tt('bang') }]],
+  cay: [['Lộc non', 'chieu', { lam: _m('tay', 1, 'doi') }], ['Rừng xanh mãi', 'chieu', { lam: _m('hoi', .12, 'yeu1') }], ['Nhựa sống', 'cuoivong', { lam: _m('hoi', .03, 'yeu1') }], ['Hơi thở đại ngàn', 'cuu', { x: 1.1 }]],
+  dat: [['Đá lở', 'chieutrung', { tile: .35, lam: _tt('vogiap') }], ['Thành núi', 'chieu', { lam: _m('khien', .1, 'truoc') }], ['Vách dựng', 'nhan', { neu: ['chieu'], x: .88 }], ['Đá mọc lại', 'cuoivong', { lam: _m('khien', .05, 'minh') }]],
+  sam: [['Mây dông kéo tới', 'motran', { lam: _m('no', 1, 'minh') }], ['Lôi phạt tận diệt', 'gay', { neu: ['chieu', 'yeu'], x: 1.5 }], ['Mây tích điện', 'cm', { them: .1 }], ['Chớp giật liên hồi', 'trung', { tile: .3, lam: _m('ban', .35) }]],
+  nuoc: [['Sóng ngầm', 'gay', { neu: ['chieu', 'cham'], x: 1.25 }], ['Triều rút', 'chieu', { lam: _m('rutnhieu', 1, 1) }], ['Da nước', 'cuoivong', { lam: _m('hoi', .03, 'minh') }], ['Biển động', 'gay', { neu: ['cham'], x: 1.2 }]],
+  quang: [['Ánh mắt soi tội', 'chieutrung', { lam: _tt('dauan') }], ['Phán quyết cuối', 'chieu', { lam: _m('tay', 1, 'doi') }], ['Vầng sáng', 'cuoivong', { moi: 2, lam: _m('khien', .04, 'yeu2') }], ['Ánh vàng bất diệt', 'dongdoiguc', { lam: _m('khien', .04, 'doi') }]],
+  am: [['Nuốt bóng', 'motran', { lam: _m('no', 1, 'minh') }], ['Đêm nuốt trọn', 'chieu', { lam: _m('hoi', .12, 'minh') }], ['Ẩn trong tối', 'mauxuong', { moc: .4, lam: _m('ne', 1) }], ['Khát máu', 'gay', { neu: ['yeu'], x: 1.25 }]],
+  'cay-lua': [['Cánh sen che', 'chieu', { lam: _m('khien', .04, 'doi') }], ['Sen nghìn cánh', 'chieu', { lam: _m('tang', .12, 2, 'doi') }], ['Hương sen', 'cuoivong', { lam: _m('tay', 1, 'yeu2') }], ['Sen tàn còn hương', 'dongdoiguc', { lam: _m('hoi', .07, 'doi') }]],
+  'lua-bang': [['Khói cay mắt', 'chieutrung', { tile: .3, lam: _tt('cham') }], ['Ráng chiều che chở', 'chieu', { lam: _m('ne', 1, 'yeu1') }], ['Tan vào khói', 'mauxuong', { moc: .5, lam: _m('ne', 1) }], ['Khói không tan', 'gay', { neu: ['loa'], x: 1.3 }]],
+  'dat-lua': [['Vỏ nóng', 'chieu', { lam: _m('ttngau', 'chay', 2) }], ['Đá nguội hóa giáp', 'chieu', { lam: [['tay', 2, 'minh'], ['hoi', .08, 'minh']] }], ['Than hồng', 'nhan', { neu: ['chay'], x: .8 }], ['Núi lửa phun', 'mauxuong', { moc: .5, lam: [['ttdich', 'chay', 1], ['khien', .15, 'minh']] }]],
+  'nuoc-lua': [['Nước khoáng', 'chieu', { lam: _m('khien', .08) }], ['Mạch ngầm', 'chieu', { lam: _m('hoi', .06, 'doi') }], ['Hơi ấm', 'mien', { tt: ['bang', 'cham'] }], ['Suối không cạn', 'cuoivong', { moi: 2, lam: _m('tay', 1, 'doi') }]],
+  'nuoc-bang': [['Triều dâng', 'gay', { neu: ['chieu', 'cham'], x: 1.3 }], ['Sóng thần lạnh', 'xuyen', { neu: ['chieu'] }], ['Muối băng', 'trung', { tile: .5, lam: _tt('cham') }], ['Lưỡi băng', 'gay', { neu: ['cham'], x: 1.2 }]],
+  'dat-cay': [['Rễ quấn chân', 'chieu', { lam: _m('ttngau', 'cham', 3) }], ['Gốc nghìn năm', 'chieu', { lam: _m('khien', .16, 'minh') }], ['Vỏ cây già', 'nhan', { neu: ['can'], x: .8 }], ['Đâm chồi', 'mauxuong', { moc: .4, lam: _m('hoi', .35, 'minh') }]],
+  'cay-sam': [['Bầy đom đóm', 'chieu', { lam: _m('tro', 'nhanh') }], ['Sao rừng', 'chieu', { lam: _m('khien', .08) }], ['Ánh sáng nhỏ', 'motran', { lam: _m('noit', 1, 1) }], ['Đêm hội đom đóm', 'cuoivong', { moi: 3, lam: _m('noit', 1, 2) }]],
+  'cay-nuoc': [['Nước mát', 'chieu', { lam: _m('tay', 2) }], ['Dòng cuốn', 'chieu', { lam: _m('tang', .3, 1) }], ['Lá nổi', 'cuoivong', { moi: 2, lam: _m('hoi', .04, 'yeu1') }], ['Hoa tím nở', 'trung', { lam: _m('hoi', .05, 'yeu1') }]],
+  'quang-cay': [['Hương vàng', 'chieu', { lam: _m('khien', .1) }], ['Hoa nở đôi', 'chieu', { lam: _m('hoi', .12, 'yeu1') }], ['Mật kim ngân', 'cuu', { x: 1.1 }], ['Hoa vàng hoa bạc', 'mauxuong', { moc: .5, lam: _m('hoi', .1, 'doi') }]],
+  'am-cay': [['Gai thấm', 'gay', { neu: ['chieu', 'doc'], x: 1.3 }], ['Vườn không lối ra', 'chieutrung', { tile: .3, lam: _tt('phong') }], ['Nhựa độc', 'bitrung', { neu: ['can'], lam: _tt('doc') }], ['Độc ngấm tim', 'gay', { neu: ['doc'], x: 1.2 }]],
+  'dat-nuoc': [['San hô sắc', 'chieu', { lam: _m('ttngau', 'vogiap', 2) }], ['Rạn liền rạn', 'chieu', { lam: _m('khien', .1, 'truoc') }], ['Rạn sống lại', 'cuoivong', { lam: _m('hoi', .03, 'minh') }], ['Gai san hô', 'bitrung', { moivong: 1, lam: _m('dam', .25) }]],
+  'sam-nuoc': [['Vòi rồng quật ngã', 'chieutrung', { tile: .18, lam: _tt('choang') }], ['Cuồng phong', 'chieutrung', { lam: _m('rut', 1) }], ['Ướt sũng', 'gay', { neu: ['cham'], x: 1.2 }], ['Mưa không dứt', 'cuoivong', { moi: 2, lam: _m('ttngau', 'cham', 1) }]],
+  'quang-lua': [['Bình minh', 'motran', { lam: _m('no', 1, 'minh') }], ['Mặt trời đứng bóng', 'chieu', { lam: [['tang', .35, 2, 'minh'], ['hoi', .1, 'minh']] }], ['Ấm từ trong lõi', 'cuoivong', { lam: _m('hoi', .03, 'minh') }], ['Nhật thịnh', 'cm', { them: .1, x: .4 }]],
+  'lua-am': [['Tro đen', 'chieutrung', { tile: .4, lam: _tt('phong') }], ['Hồn cháy', 'gay', { neu: ['chieu', 'chay'], x: 1.4 }], ['Lửa âm ỉ', 'trung', { tile: .4, lam: _tt('chay') }], ['Ăn lửa', 'cuoivong', { lam: _m('hoitheo', 'chay', .03) }]],
+  'bang-cay': [['Nước phản chiếu', 'chieu', { lam: _m('tro', 'tinh') }], ['Hoa soi bóng', 'chieu', { lam: _m('hoi', .12) }], ['Cánh hoa lạnh', 'bitrung', { tile: .4, lam: _tt('cham') }], ['Bóng nước', 'motran', { lam: _m('khien', .06, 'doi') }]],
+  'bang-dat': [['Tường gương', 'chieu', { lam: _m('khieu', 1) }], ['Pha lê mọc', 'chieu', { lam: _m('hoi', .12, 'minh') }], ['Cạnh sắc', 'bitrung', { neu: ['can'], moivong: 1, lam: _m('dam', .3) }], ['Lõi pha lê', 'nhan', { neu: ['cokhien'], x: .85 }]],
+  'sam-bang': [['Gió cắt', 'chieutrung', { tile: .4, lam: _tt('vogiap') }], ['Tuyết vùi', 'chieutrung', { tile: .22, lam: _tt('bang') }], ['Rét buốt', 'trung', { tile: .45, lam: _tt('cham') }], ['Tâm bão lặng', 'nhan', { neu: ['cham'], x: .8 }]],
+  'am-bang': [['Hồn lìa', 'chieutrung', { lam: _tt('cham') }], ['Đóng băng linh hồn', 'chieutrung', { tile: .4, lam: _tt('bang') }], ['Lạnh sống lưng', 'bitrung', { tile: .4, moivong: 1, lam: _tt('phong') }], ['Hồn không tan', 'mauxuong', { moc: .4, lam: _m('khien', .25, 'minh') }]],
+  'dat-sam': [['Dư chấn', 'chieu', { lam: _m('ban', .45) }], ['Vết nứt', 'gay', { neu: ['chieu', 'vogiap'], x: 1.4 }], ['Rung chân', 'trung', { tile: .35, lam: _tt('vogiap') }], ['Đất nổi giận', 'giet', { lam: _m('tang', .35, 2, 'minh') }]],
+  'dat-am': [['Lưỡi đá đen', 'xuyen', { neu: ['chieu'] }], ['Mài dao từ trước', 'motran', { lam: [['no', 1, 'minh'], ['khien', .1, 'minh']] }], ['Cạnh mảnh như gương', 'cm', { x: .3 }], ['Khói núi lửa', 'motran', { lam: _m('ne', 1) }]],
+  'am-sam': [['Sét tối', 'chieutrung', { lam: _tt('cam') }], ['Nuốt sấm', 'motran', { lam: [['no', 1, 'minh'], ['tang', .25, 3, 'minh']] }], ['Điện đen', 'trung', { tile: .4, lam: _m('ban', .4) }], ['Sấm trong đêm', 'giet', { lam: _m('no', 2, 'minh') }]],
+  'nuoc-quang': [['Ánh ngọc', 'chieu', { lam: _m('tay', 1) }], ['Chuỗi ngọc', 'chieu', { lam: _m('khien', .06, 'doi') }], ['Vỏ khép', 'nhan', { neu: ['cokhien'], x: .88 }], ['Ngọc quý', 'cuu', { x: 1.18 }]],
+  'lua-sam': [['Thiên thạch cháy', 'chieutrung', { tile: .3, lam: _tt('chay') }], ['Viên thứ sáu', 'them', { n: 1 }], ['Rơi từ trên cao', 'gay', { neu: ['khoe'], x: 1.15 }], ['Trời đổ lửa', 'cuoivong', { moi: 2, lam: _m('ban', .3) }]],
+  'sam-quang': [['Trống giục', 'chieu', { lam: _m('tang', .12, 1, 'doi') }], ['Hồi trống thứ tám', 'them', { n: 1 }], ['Dư âm', 'trung', { tile: .35, lam: _m('ban', .3) }], ['Thần uy', 'cm', { them: .12 }]],
+  'bang-quang': [['Dải lụa trời', 'chieu', { lam: _m('khien', .04, 'doi') }], ['Đêm vùng cực', 'chieu', { lam: _m('noit', 1, 1) }], ['Quen giá rét', 'mien', { tt: ['bang', 'cham', 'loa'] }], ['Bảy sắc', 'cuoivong', { moi: 2, lam: _m('tang', .15, 1, 'doi') }]],
+  'dat-quang': [['Vàng thử lửa', 'chieu', { lam: _m('hoi', .08) }], ['Kho báu', 'chieu', { lam: _m('no', 1, 'minh') }], ['Vàng mười', 'mien', { tt: ['vogiap', 'doc', 'dauan'] }], ['Không gì xuyên nổi', 'nhan', { neu: ['chieu'], x: .72 }]],
+  'am-nuoc': [['Áp suất đáy sâu', 'chieutrung', { tile: .5, lam: _tt('cham') }], ['Đáy vực', 'gay', { neu: ['chieu', 'hetno'], x: 1.4 }], ['Xúc tu quấn', 'trung', { tile: .3, lam: _m('rut', 1) }], ['Vực thẳm nhìn lại', 'bitrung', { neu: ['chieu'], moivong: 1, lam: _m('rut', 1) }]],
+  'am-quang': [['Vành nhật hoa', 'chieutrung', { tile: .2, lam: _tt('loa') }], ['Bóng tối giữa trưa', 'chieu', { lam: _m('rutnhieu', 1, 1) }], ['Khuất dần', 'nhan', { neu: ['muon'], x: .87 }], ['Trăng che mặt trời', 'mauxuong', { moc: .3, lam: _m('hoi', .28, 'minh') }]],
+  truclam: [['Măng non', 'chieu', { lam: _m('hoi', .08, 'yeu1') }], ['Lăn thêm vòng nữa', 'chieutrung', { tile: .5, lam: _tt('choang') }], ['Lưng dày', 'nhan', { neu: ['chieu'], x: .9 }], ['Ngủ trưa', 'cuoivong', { lam: _m('hoi', .04, 'minh') }]],
+  keobong: [['Kẹo dính', 'chieu', { lam: _m('ttngau', 'cham', 2) }], ['Kẹo bảy màu', 'chieu', { lam: _m('tang', .12, 2, 'doi') }], ['Thơm ngọt', 'trung', { lam: _m('hoi', .04, 'yeu1') }], ['Quà cho mọi người', 'cuoivong', { moi: 3, lam: _m('khien', .05, 'doi') }]],
+  dieugiay: [['Gió lên sớm', 'motran', { lam: _m('no', 1, 'minh') }], ['Diều đứt dây', 'them', { n: 1 }], ['Bay cao', 'nhan', { neu: ['can'], x: .85 }], ['Gió trên đê', 'gay', { neu: ['sau'], x: 1.2 }]],
+  vuanh: [['Cánh đào bay', 'hut', { neu: ['chieu'], x: .25 }], ['Điệu múa thứ năm', 'them', { n: 1 }], ['Nhịp chân', 'cm', { them: .1 }], ['Hoa rơi không chạm', 'cuoivong', { moi: 2, lam: _m('ne', 1) }]],
+  hainguyet: [['Triều theo trăng', 'chieu', { lam: _m('khien', .05, 'doi') }], ['Đáy biển lặng câm', 'chieutrung', { tile: .35, lam: _tt('cam') }], ['Ánh trăng vỡ', 'gay', { neu: ['loa'], x: 1.25 }], ['Trăng dẫn lối', 'cuoivong', { moi: 2, lam: _m('hoi', .03, 'doi') }]],
+  xuyenson: [['Đào hầm', 'chieutrung', { tile: .5, lam: _tt('vogiap') }], ['Xuyên thủng núi', 'gay', { neu: ['chieu', 'khien'], x: 1.45 }], ['Vảy cuộn', 'nhan', { neu: ['chieu'], x: .85 }], ['Đường hầm', 'trung', { tile: .5, lam: _tt('vogiap') }]],
+  cuuvi: [['Mắt hồ ly', 'chieutrung', { lam: _tt('dauan') }], ['Đuôi dẫn lối', 'chieu', { lam: _m('noit', 1, 1) }], ['Khói ảo', 'bitrung', { tile: .25, lam: _tt('loa') }], ['Nghìn năm tu luyện', 'cuoivong', { moi: 3, lam: _m('no', 1, 'minh') }]],
+  sonquan: [['Oai rừng', 'chieutrung', { lam: [['tt', 'phong', 1, 1], ['tt', 'vogiap', 1, 1]] }], ['Chúa tể che chở', 'chieu', { lam: _m('khien', .09, 'doi') }], ['Giữ lãnh địa', 'gay', { neu: ['truoc'], x: 1.12 }], ['Hổ dữ bị thương', 'mauxuong', { moc: .5, lam: [['tang', .35, 3, 'minh'], ['hoi', .12, 'minh']] }]],
+  kiemhao: [['Kiếm khí', 'chieutrung', { lam: _m('lan', 1.6) }], ['Nhất kiếm đoạn hồn', 'gay', { neu: ['chieu', 'yeu'], x: 1.4 }], ['Tĩnh tâm', 'mien', { tt: ['loa', 'mong', 'phong'] }], ['Võ sĩ không lùi', 'nhan', { neu: ['nuamau'], x: .83 }]],
+  luuly: [['Ánh kính lóa', 'chieu', { lam: _m('ttngau', 'loa', 2) }], ['Kính vạn sắc', 'chieu', { lam: _m('hoi', .05, 'doi') }], ['Mảnh vỡ sắc', 'bitrung', { neu: ['can'], tile: .35, lam: _tt('vogiap') }], ['Kính ghép lại', 'mauxuong', { moc: .35, lam: _m('khien', .3, 'minh') }]],
+  vamong: [['Gối êm', 'chieu', { lam: _m('khien', .05, 'doi') }], ['Ngủ ngon', 'chieu', { lam: [['tro', 'tinh', 'doi'], ['noit', 1, 1]] }], ['Vá lại', 'mauxuong', { moc: .5, lam: _m('hoi', .18, 'minh') }], ['Kể chuyện đêm khuya', 'cuoivong', { moi: 2, lam: _m('hoi', .06, 'yeu2') }]],
+  hoaphung: [['Tro ấm', 'chieu', { lam: _m('hoi', .08, 'yeu2') }], ['Cánh lửa', 'gay', { neu: ['chieu', 'chay'], x: 1.35 }], ['Lông rơi hóa lửa', 'bitrung', { tile: .3, lam: _tt('chay') }], ['Lửa không tắt', 'guc', { lam: [['ttdich', 'chay', 1], ['hoi', .1, 'doi']] }]],
+  lachong: [['Vang xa', 'chieu', { lam: _m('hoi', .04, 'doi') }], ['Hào khí', 'chieu', { lam: _m('tang', .12, 2, 'doi') }], ['Chim Lạc dẫn đường', 'motran', { lam: _m('tro', 'nhanh', 'truoc') }], ['Con Rồng cháu Tiên', 'dongdoiguc', { lam: [['tang', .1, 1, 'doi'], ['hoi', .02, 'doi']] }]],
+  tinhha: [['Sức hút', 'gay', { neu: ['chieu', 'hetno'], x: 1.2 }], ['Hố đen', 'chieu', { lam: _m('no', 1, 'minh') }], ['Sao dẫn lối', 'trung', { tile: .3, lam: _m('noit', 1, 1) }], ['Thiên hà thức giấc', 'gay', { neu: ['muon'], x: 1.18 }]],
+  matvuong: [['Mật ngọt', 'chieu', { lam: _m('hoi', .07, 'yeu2') }], ['Bầy ong túa ra', 'chieu', { lam: _m('ban', .3, 2) }], ['Sa vào mật', 'nhan', { neu: ['cham'], x: .87 }], ['Ong thợ về tổ', 'cuoivong', { lam: _m('khien', .05, 'minh') }]],
+  ngocdao: [['Ăn mừng', 'chieugiet', { lam: _m('hoi', .2, 'minh') }], ['Nguyệt trảm liên hoàn', 'chieugiet', { lam: _m('ban', 1) }], ['Rình mồi', 'cm', { them: .1 }], ['Lưỡi ngọc', 'cm', { x: .45 }]],
+  mongdiep: [['Phấn rơi', 'chieu', { lam: _m('hoi', .05, 'yeu1') }], ['Cánh bướm thứ ba', 'them', { n: 1 }], ['Chập chờn', 'cuoivong', { moi: 3, lam: _m('ne', 1) }], ['Giấc mơ dài', 'trung', { tile: .1, lam: _tt('mong') }]],
+  thientuc: [['Nghìn nhát cắt', 'chieutrung', { tile: .4, lam: _tt('vogiap') }], ['Nghìn chân chạy trước', 'motran', { lam: _m('no', 1, 'minh') }], ['Giáp đốt', 'nhan', { neu: ['can'], x: .88 }], ['Nọc rết', 'trung', { lam: _tt('doc') }]],
+  thangvan: [['Nước về ruộng', 'chieu', { lam: _m('tay', 1, 'doi') }], ['Được mùa', 'chieu', { lam: _m('noit', 1, 1) }], ['Bờ ruộng', 'motran', { lam: _m('khien', .06, 'truoc') }], ['Mưa thuận gió hòa', 'cuu', { x: 1.12 }]],
+  macvu: [['Mực loang', 'chieutrung', { tile: .5, lam: _tt('cham') }], ['Nét bút cuối', 'gay', { neu: ['chieu', 'loa'], x: 1.4 }], ['Thấm giấy', 'trung', { tile: .35, lam: _tt('loa') }], ['Lạc trong tranh', 'nhan', { neu: ['loa'], x: .72 }]],
+  lucduc: [['Lông thánh', 'chieu', { lam: _m('hoi', .06, 'yeu2') }], ['Kiếm quang thánh', 'gay', { neu: ['chieu'], x: 1.2 }], ['Thánh quang', 'giet', { lam: _m('hoi', .05, 'doi') }], ['Thiên giới gọi tên', 'cuoivong', { moi: 3, lam: _m('no', 1, 'minh') }]],
+  lanvu: [['Bờm bão', 'chieu', { lam: _m('tro', 'nhanh', 'truoc') }], ['Vó sấm giẫm trận', 'chieugiet', { lam: _m('no', 1, 'minh') }], ['Điềm lành', 'cuoivong', { lam: _m('hoi', .03, 'yeu1') }], ['Xông pha', 'giet', { lam: [['hoi', .12, 'minh'], ['tang', .25, 2, 'minh']] }]],
+  luongnghi: [['Nóng gặp lạnh', 'gay', { neu: ['chieu', 'cham'], x: 1.2 }], ['Âm dương hợp nhất', 'chieutrung', { neu: ['chay', 'cham'], lam: _m('dam', .3) }], ['Anh đỡ cho em', 'nhan', { neu: ['nuamau'], x: .85 }], ['Hai đầu cùng cắn', 'trung', { tile: .4, lam: _m('ban', .35) }]],
+  cosuong: [['Băng nứt', 'chieutrung', { tile: .35, lam: _tt('vogiap') }], ['Tuyết phủ lưng', 'chieu', { lam: _m('khien', .13, 'minh') }], ['Hơi thở băng giá', 'bitrung', { tile: .35, lam: _tt('cham') }], ['Dẫn đàn', 'cuoivong', { moi: 2, lam: _m('khien', .06, 'truoc') }]],
+  luusa: [['Săn mồi', 'chieugiet', { lam: _m('no', 1, 'minh') }], ['Ngòi xuyên giáp', 'xuyen', { neu: ['chieu'] }], ['Nọc lửa', 'trung', { tile: .35, lam: _tt('chay') }], ['Đòn chí tử', 'cm', { x: .3 }]],
+};

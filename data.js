@@ -80,7 +80,7 @@ const goldPerMin = d => Math.round((4 + 2 * d.lv) * (els(d.k).length > 1 ? 1.6 :
 const goldCap = d => goldPerMin(d) * 60;
 const stats = (k, lv) => {
   const [a, b = a] = els(k), m = i => E[a].st[i] * .6 + E[b].st[i] * .4, hy = a !== b ? 1.04 : 1;
-  return { hp: Math.round(m(0) * 1.6 * (1 + .09 * (lv - 1)) * hy), atk: Math.round(m(1) * (1 + .07 * (lv - 1)) * hy), def: Math.round(m(2)), spd: Math.round(m(3)) };
+  return { hp: Math.round(m(0) * 1.6 * (1 + CB.cap.mau * (lv - 1)) * hy), atk: Math.round(m(1) * (1 + CB.cap.danh * (lv - 1)) * hy), def: Math.round(m(2)), spd: Math.round(m(3)) };
 };
 const mult = (el, k) => els(k).reduce((m, e) => m * (BEATS[el] === e ? 1.5 : BEATS[e] === el ? .75 : 1), 1);
 // Trạng thái mỗi hệ gây ra: [tên, mô tả, số lượt, tỉ lệ khi dùng chiêu thường]. Chiêu cuối luôn gây, riêng đóng băng là 65%.
@@ -118,9 +118,9 @@ const CAM = [
 const stageNo = (i, j) => i * 5 + j;
 // ---------- Vượt ải 6v6. Số địch tăng dần theo đảo, trùm có quân đi kèm từ đảo 2
 const SODICH = [[1, 1, 2, 2, 0], [3, 3, 4, 4, 2], [3, 4, 4, 4, 2], [5, 5, 5, 5, 3], [5, 5, 5, 5, 3], [6, 6, 6, 6, 4], [6, 6, 6, 6, 4], [6, 6, 6, 6, 4]];
-// Sức của từng ải so với rồng cùng cấp của người chơi, chỉnh bằng mô phỏng (v6/chinh.js)
-const SUC = [[0.55,0.6,0.7,0.72,0.74],[0.928,0.908,0.816,0.745,0.724],[1.131,0.919,1.071,1.03,1.273],[1.008,1.008,1.008,1.06,1.029],[1.192,1.129,1.171,1.139,1.224],[1.049,1.028,1.018,1.018,1.185],[1.079,1.027,1.048,1.09,1.216],[0.935,0.925,0.925,0.946,1.038]];
-const SUCTA = [1.011,1.105,1.053,1.063,1.063,1.063,1.084,0.99];
+// Sức của từng ải so với rồng cùng cấp của người chơi, chỉnh bằng mô phỏng (cong-cu/gia-lap.js)
+const SUC = CB.doKho.ai;
+const SUCTA = CB.doKho.tinhAnh;
 // Luật của từng đảo, áp dụng cho cả hai bên, từ ải 2 trở đi
 const VUNG = {
   cay: ['Rừng chữa lành', 'Cuối vòng, con yếu nhất mỗi bên hồi 5% máu'], nuoc: ['Nước cuốn Nộ', 'Vòng 3, 6, 9: con nhiều Nộ nhất mỗi bên mất 1 Nộ'], lua: ['Dung nham', 'Cứ 3 vòng, dung nham chảy qua một cột đã báo trước và gây Cháy'], bang: ['Giáp băng', 'Vào trận ai cũng có khiên 8%. Khiên vỡ thì phản lại một ít sát thương'],
@@ -152,22 +152,22 @@ const tinhAnh = (i, j) => { const f = stageFoe(i, j), e = CAM[i][0], P = BASE.fi
 const quaTA = (i, j) => ({ gold: 250 + 40 * stageNo(i, j), gem: 1, tc: j === 3 ? 1 : 0 });
 // Tháp rồng: máu giữ nguyên giữa các tầng, tầng chia hết cho 5 có trùm và là mốc dừng chân
 const NGAU = n => { let h = (n * 7919 + 13) >>> 0; return m => { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) % m; }; };
-const thapFoe = n => { const r = NGAU(n), lv = Math.min(20, 5 + Math.floor(n * .6)), so = n % 5 ? Math.min(5, 2 + Math.floor(n / 8)) : Math.min(4, 1 + Math.floor(n / 10)), them = Math.max(0, n - 25) * .03, V = [['dodon'], ['phapsu', 'khongche'], ['dausi', 'satthu'], ['hotro'], ['phapsu', 'satthu']], t = []; for (let q = 0; q < so; q++) { const P = BK.slice(0, 54).filter(k => V[q].includes(KN[k].vai) && !t.includes(k)); t.push(P[r(P.length)]); } const m = SUCTHAP[0] + them, d = SUCTHAP[1] + them, u = T6.xepDoi(t.map(k => ({ k, lv, mau: m, danh: d })));
+const thapFoe = n => { const r = NGAU(n), lv = Math.min(20, 5 + Math.floor(n * .6)), so = n % 5 ? Math.min(5, 2 + Math.floor(n / 8)) : Math.min(4, 1 + Math.floor(n / 10)), them = Math.max(0, n - CB.doKho.thapTuTang) * CB.doKho.thapMoiTang, V = [['dodon'], ['phapsu', 'khongche'], ['dausi', 'satthu'], ['hotro'], ['phapsu', 'satthu']], t = []; for (let q = 0; q < so; q++) { const P = BK.slice(0, 54).filter(k => V[q].includes(KN[k].vai) && !t.includes(k)); t.push(P[r(P.length)]); } const m = SUCTHAP[0] + them, d = SUCTHAP[1] + them, u = T6.xepDoi(t.map(k => ({ k, lv, mau: m, danh: d })));
   if (n % 5 === 0) { const b = Object.keys(TRUM)[(n / 5 - 1) % 8], dung = new Set([1]); u.forEach(x => { if (dung.has(x.o)) x.o = [0, 2, 4, 3, 5].find(o => !dung.has(o) && !u.some(y => y !== x && y.o === o)); dung.add(x.o); }); u.unshift({ k: b, lv, o: 1, mau: 1.7 + them, danh: .8 + them, khang: .4, lan: 2, trum: { pha: TRUM[b].pha.slice(1) } }); return { lv, boss: true, vung: els(b)[1] || 'am', t: [b, ...t], u }; }
   return { lv, vung: null, t, u }; };
-// Trùm Ác mộng: mở khi đã giải cứu đảo, ba cấp. Cả đội cấp 20, có Tinh thông. SUCAC chỉnh bằng mô phỏng (v6/chinhac.js)
+// Trùm Ác mộng: mở khi đã giải cứu đảo, ba cấp. Cả đội cấp 20, có Tinh thông. SUCAC chỉnh bằng mô phỏng (cong-cu/gia-lap.js)
 const AC = [['I', 'đội 5 sao', 3, 3, { gold: 3000, tc: 3 }, 200], ['II', 'đội bậc +', 5, 3, { gold: 5000, tc: 5 }, 300], ['III', 'đội bậc ++', 5, 5, { gold: 8000, tc: 8, gem: 10 }, 450]];
-const SUCAC = [[1.538,1.318,1.565,1.264,1.408,1.25,1.399,1.192],[1.61,1.403,1.628,1.318,1.506,1.291,1.479,1.246],[1.807,1.524,1.852,1.515,1.695,1.421,1.596,1.327]];
+const SUCAC = CB.doKho.acMong;
 const acMong = (i, c, m = SUCAC[c][i]) => { const [e, boss] = CAM[i], f = stageFoe(i, 4), P = BASE.filter(k => els(k).includes(e) && k !== boss && !f.t.includes(k)), t = f.t.slice(1); for (const V of [['dodon', 'dausi'], ['hotro'], ['phapsu', 'khongche'], ['satthu', 'dausi']]) if (t.length < 4) { const k = P.find(k => !t.includes(k) && V.includes(KN[k].vai)) || P.find(k => !t.includes(k)); if (k) t.push(k); }
   const q = { kc: AC[c][2], kn: AC[c][3], ac: m, lv: 20 }, tr = [0, 2], sau = [4, 3, 5]; return { lv: 20, boss: true, ac: c + 1, vung: e, t: [boss, ...t], u: [{ k: boss, o: 1, mau: 1.9 * m, danh: .85 * m, khang: .5, lan: 2, trum: TRUM[boss], ...q }, ...t.map(k => ({ k, o: VAI[KN[k].vai].hang ? sau.shift() ?? tr.shift() : tr.shift() ?? sau.shift(), mau: .8 * m, danh: .8 * m, ...q }))] }; };
-const SUCTHAP = [.645, .645];
+const SUCTHAP = CB.doKho.thap;
 const quaThap = n => n % 5 ? { gold: 100 + 15 * n } : { gold: 300 + 20 * n, gem: 2, tc: n > 30 ? 2 : 1 };
 // Thử thách theo hệ: mỗi ngày một hệ, chỉ rồng mang hệ đó được ra trận
-const THU = [['Dễ', 7, 4, .8, { gold: 200 }], ['Vừa', 12, 5, .94, { gold: 450, fruit: 15 }], ['Khó', 18, 6, 1.06, { gold: 900, gem: 2, tc: 1 }]];
+const THU = [['Dễ', 7, 4, CB.doKho.thuThach[0], { gold: 200 }], ['Vừa', 12, 5, CB.doKho.thuThach[1], { gold: 450, fruit: 15 }], ['Khó', 18, 6, CB.doKho.thuThach[2], { gold: 900, gem: 2, tc: 1 }]];
 const thuFoe = (e, j, hat) => { const [, lv, so, m] = THU[j], r = NGAU(hat * 3 + j), kh = EK.find(x => BEATS[e] === x) || EK[0], t = [], V = [['dodon', 'dausi'], ['phapsu', 'khongche'], ['dausi', 'satthu'], ['hotro'], ['khongche', 'phapsu'], ['satthu', 'dausi']]; for (let q = 0; q < so; q++) { let P = BASE.filter(k => V[q].includes(KN[k].vai) && !t.includes(k) && (q % 2 || els(k).includes(kh))); if (!P.length) P = BASE.filter(k => V[q].includes(KN[k].vai) && !t.includes(k)); t.push(P[r(P.length)]); } return { lv, vung: e, t, u: T6.xepDoi(t.map(k => ({ k, lv, mau: m, danh: m }))) }; };
 // Trùm cuối tuần: 3 lượt mỗi vòng, tuyệt kỹ ở vòng 3 và vòng 6
 const TK = { lua: ['Hỏa ngục', [['tt', 'chay', 1]]], sam: ['Lôi đình', [['rut', 1]]], am: ['Hố đen', [['rut', 1]]], bang: ['Kỷ băng', [['tt', 'bang', .3]]], dat: ['Địa chấn', [['tt', 'vogiap', .6]]], quang: ['Thiên phạt', [['tt', 'loa', .6]]], nuoc: ['Sóng thần', [['tt', 'cham', 1]]], cay: ['Rừng nổi giận', [['tt', 'doc', 1, 1]]] };
-const CUONG = [1.8, 1.4]; // Cự Long nổi cuồng sau khi bị hạ lần đầu: nhân máu, nhân sức đánh
+const CUONG = CB.doKho.cuong; // Cự Long nổi cuồng sau khi bị hạ lần đầu: nhân máu, nhân sức đánh
 const trumTuan = (k, lv, hp, cn) => ({ k, lv, o: 1, mau: RAID_HP * RAID_MAU[k] * (cn ? CUONG[0] : 1), danh: RAID_DANH * (cn ? CUONG[1] : 1), ...(cn ? { kc: 5, kn: 5, ac: 1 } : {}), khang: .5, lan: 3, no: 2, hp, trum: { pha: [], don: { ten: TK[k][0], p: .6, kem: TK[k][1], v: 3, lai: 3 } } });
 // ---------- Nhiệm vụ mỗi ngày: [mã đếm, mô tả, số lần, thưởng, nơi làm]
 const DQ = [['harvest', 'Thu hoạch 6 ô đất', 6, { gold: 120 }, 'farm'], ['feed', 'Cho rồng ăn 10 lần', 10, { gold: 150 }, 'top'], ['collect', 'Thu vàng từ rồng 6 lần', 6, { fruit: 10 }, 'dao'], ['win', 'Thắng 2 trận bất kỳ', 2, { gem: 1 }, 'dau'], ['stage', 'Vượt một ải', 1, { fruit: 15 }, 'dock'], ['breed', 'Lai rồng một lần', 1, { gold: 150 }, 'lai'], ['chieu', 'Dùng 5 Chiêu', 5, { fruit: 12 }, 'dau'], ['ha', 'Hạ gục 10 rồng đối thủ', 10, { gold: 160 }, 'dau'], ['hatch', 'Đón một rồng mới nở', 1, { gold: 120 }, 'eggs'], ['plant', 'Trồng 6 ô đất', 6, { fruit: 8 }, 'farm'], ['sea', 'Gửi một chuyến ra khơi', 1, { fruit: 12 }, 'sea'], ['buy', 'Mua một quả trứng', 1, { fruit: 12 }, 'market']];
@@ -219,6 +219,6 @@ const PIECES = 4;
 const seaScore = (r, ds) => ds.reduce((s, d) => s + d.lv + (els(d.k).includes(SEA[r][4]) ? 5 : 0), 0);
 const seaRate = (r, ds) => Math.max(.4, Math.min(1.5, seaScore(r, ds) / SEA[r][2]));
 // ---------- Trùm cuối tuần: mở thứ Sáu đến Chủ nhật, máu giữ nguyên giữa các lượt đánh
-const RAID = ['lua', 'sam', 'am', 'bang', 'dat', 'quang', 'nuoc', 'cay'], RAID_HP = 40, RAID_DANH = 1, RAID_R = 8, RAID_MAU = { lua: 1.2, sam: .95, am: .9, bang: 1, dat: .5, quang: 1, nuoc: 1.15, cay: .8 }, RAID_TRY = 3;
+const RAID = ['lua', 'sam', 'am', 'bang', 'dat', 'quang', 'nuoc', 'cay'], RAID_HP = CB.doKho.trumMau, RAID_DANH = CB.doKho.trumDanh, RAID_R = 8, RAID_MAU = CB.doKho.trumHe, RAID_TRY = 3;
 const RAID_GIFT = [[.2, { gold: 500 }], [.4, { fruit: 40 }], [.6, { gem: 5 }], [.8, { gold: 1500 }], [1, { gem: 12 }]];
 let WXE = null; // hệ đang được thời tiết tiếp sức
