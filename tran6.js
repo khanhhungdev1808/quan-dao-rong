@@ -71,7 +71,7 @@ const T6 = (() => {
       if (truot || ne) { gi(tr, truot ? 'truot' : 'ne', { u: u.id, t: t.id }); u.dem.chuoi = 0; return 0; }
     }
     let d = uoc(tr, u, t, p, m) * (m.moino ? 1 + m.moino * t.no : 1) * (.94 + rnd(tr) * .12), cm = false;
-    if (!m.phu) { const c = u.p.khi === 'chimang' && (!u.p.neu || !u.dem.danh) ? u.p : null; cm = trung(tr, (c ? c.tile : S.chimang) + (tr.cg[u.s].cm || 0)); if (cm) d *= c?.x || S.chimangX; }
+    if (!m.phu) { const c = u.p.khi === 'chimang' && (!u.p.neu || !u.dem.danh) ? u.p : null; cm = u.p.khi === 'ngoilua' && t.st.chay ? true : trung(tr, (c ? c.tile : S.chimang) + (tr.cg[u.s].cm || 0)); if (cm) d *= c?.x || S.chimangX; }
     if (q.khi === 'chiu' && q.lam[0][0] === 'tran') d = Math.min(d, t.max * q.lam[0][1]); if (q.khi === 'longday' && !m.phu) { t.vg.dd = (t.vg.dd || 0) + 1; if (t.vg.dd > q.sau) d *= q.x; }
     d = Math.max(1, Math.round(d)); const che = !m.phu && ban(tr, t).find(w => w !== t && w.th === 'b' && w.k === 'dat-cay'); let chia = 0; if (che && che.hp > d * .1 + 1) { chia = Math.round(d * .1); d -= chia; }
     let con = d, chan = 0; const coKhien = t.sh > 0; if (t.sh && !m.xuyen) { chan = Math.min(t.sh, con); t.sh -= chan; con -= chan; } t.hp = Math.max(0, t.hp - con);
