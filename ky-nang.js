@@ -147,7 +147,7 @@ const taNoiTai = (k, th, kn) => {
 // ---------- Tinh thông kỹ năng: Chiêu và nội tại, mỗi bên 5 cấp. Mỗi cấp mạnh thêm TT8, cấp 3 và cấp 5 mở thêm một mốc riêng của từng con
 // Mốc: [tên, khi, phần còn lại]. khi: motran cuoivong trung bitrung mauxuong giet guc dongdoiguc | chieu chieutrung chieugiet | gay nhan cm cuu mien xuyen hut them tile
 // neu: chieu thuong can | muon (từ vòng 4) nuamau cokhien (của mình) | yeu khoe khien hetno nhieuno truoc sau hoặc tên trạng thái (của đối thủ)
-const TT8 = CB.tinhThong.moiCap, TTMAX = CB.tinhThong.toiDa, THECHAT = CB.tinhThong.theChat, MOCCAP = CB.tinhThong.moc;
+const TT8 = CB.tinhThong.moiCap, TTMAX = CB.tinhThong.toiDa, MOCCAP = CB.tinhThong.moc;
 const MOC = CB.moc;
 const mocCua = (k, kc = 0, kn = 0) => MOC[k].filter((_, i) => (i < 2 ? kc : kn) >= MOCCAP[i % 2]).map(([ten, khi, o], i) => ({ ten, khi, ...o, i }));
 // Nhân phần sức mạnh theo cấp. Chiêu: sát thương, hồi máu, khiên, tăng đánh. Nội tại: mọi con số của nó
@@ -156,8 +156,8 @@ const manhC = (c, n) => { const f = 1 + TT8 * n; return [c[0], c[1], c[2].map(v 
 const manhN = (p, n) => { const f = 1 + TT8 * n, q = { ...p }, nh = v => tron3(v > 1 ? 1 + (v - 1) * f : 1 - (1 - v) * f), t = v => tron3(v * f);
   if (q.lam) q.lam = q.lam.map(v => { v = [...v]; if (['nhan', 'manh'].includes(v[0]) || v[0] === 'tile') v[1] = nh(v[1]); else if (['hoi', 'khien', 'hut', 'lan', 'phan', 'ban', 'tang', 'nuot', 'nong'].includes(v[0])) v[1] = t(v[1]); else if (['tich', 'chuoi'].includes(v[0])) { v[1] = t(v[1]); v[2] = t(v[2]); } else if (v[0] === 'tran') v[1] = tron3(v[1] / f); return v; });
   if (q.tile && q.tile < 1) q.tile = Math.min(1, t(q.tile)); if (q.khi === 'cauvong') { q.danh = nh(q.danh); q.chiu = nh(q.chiu); q.hoi = t(q.hoi); } if (['cungcot', 'longday'].includes(q.khi)) q.x = nh(q.x); if (['songlai', 'khep', 'chayhoi'].includes(q.khi)) q.x = t(q.x); return q; };
-// Nội tại không có con số nào để tăng thì mỗi cấp thêm THECHAT máu và sức đánh
-const theChat = (k, th) => { const p = kn6(k, th).noitai; return JSON.stringify(manhN(p, 5)) === JSON.stringify(p); };
+// Máu và sức đánh cộng thêm nhờ học kỹ năng, tính riêng từng con (CB.tinhThong.rieng), và nhờ thức tỉnh
+const theTT = (k, v) => CB.tinhThong.rieng[k]?.[v === 'kc' ? 0 : 1] || 0, heTT = (k, kc = 0, kn = 0) => 1 + theTT(k, 'kc') * kc + theTT(k, 'kn') * kn, theThuc = (k, th) => th ? CB.thucTinh.rieng[k]?.[th === 'a' ? 0 : 1] ?? CB.thucTinh.them : 0;
 // Điểm Tinh thông: từ cấp 8, cứ 2 cấp được 1 điểm, cấp 20 là 7 điểm. Mỗi bậc thêm 1 điểm
 const diemTT = d => Math.max(0, Math.min(CB.tinhThong.diemToiDa, Math.floor((d.lv - CB.tinhThong.tuCap) / CB.tinhThong.capMoiDiem) + 1)) + CB.tinhThong.diemMoiBac * (d.bc || 0), dungTT = d => (d.kc || 0) + (d.kn || 0);
 // Lời mô tả mốc, viết từ dữ liệu
