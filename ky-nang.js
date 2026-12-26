@@ -33,7 +33,7 @@ const TT = {
 // Số cân bằng. nguoi: chỗ khác đi khi đấu đội bạn bè
 const SO = { chung: CB.tran, nguoi: CB.tranNguoi };
 // Đường sức mạnh: chỉ số nền theo độ hiếm (-1 là Cơ bản), nhân cho cả máu lẫn sức đánh. Mỗi sao thêm SAO6
-const NEN6 = Object.fromEntries([-1, 0, 1, 2, 3, 4].map(r => [r, CB.doHiem.nen[r]])), SAO6 = CB.sao.them, SAOMAX = CB.sao.toiDa, BAC6 = CB.bac.them, BACMAX = CB.bac.toiDa; // số nằm ở can-bang.js
+const NEN6 = Object.fromEntries([-1, 0, 1, 2, 3, 4].map(r => [r, Math.round((CB.doHiem.goc + CB.doHiem.buoc * (r + 1)) * 1000) / 1000])), SAO6 = CB.sao.them, SAOMAX = CB.sao.toiDa, BAC6 = CB.bac.them, BACMAX = CB.bac.toiDa; // số nằm ở can-bang.js
 const bac6 = k => CUS[k] ? CUS[k].r : KN[k].r ?? -1, sao6 = d => 1 + SAO6 * Math.max(0, Math.min(SAOMAX, d?.sa || 0)), cong6 = d => 1 + BAC6 * Math.max(0, Math.min(BACMAX, d?.bc || 0)), he6 = d => NEN6[bac6(d.k)] * sao6(d) * cong6(d);
 const KN = {
   // ---------- 8 rồng cơ bản: nội tại lấy từ đặc tính hệ

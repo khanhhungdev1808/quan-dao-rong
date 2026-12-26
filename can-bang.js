@@ -5,7 +5,8 @@
 const CB = {
   // ---------- Đường sức mạnh. Lực chiến = nền độ hiếm × sao × bậc × thức tỉnh × tinh thông, nhân cho cả máu lẫn sức đánh
   // -1 Cơ bản, 0 Thường, 1 Hiếm, 2 Sử thi, 3 Huyền thoại, 4 Thần thoại
-  doHiem: { nen: { '-1': 1, 0: 1.04, 1: 1.08, 2: 1.13, 3: 1.19, 4: 1.26 } },
+  // Tuyến tính: Cơ bản là 1, mỗi bậc hiếm hơn thêm đúng một `buoc`. Muốn khoảng cách giữa các độ hiếm lớn hay nhỏ thì chỉ sửa buoc
+  doHiem: { goc: 1, buoc: .05 },
   // Mỗi sao thêm `them`. gia[i] = [vàng, Tinh thể Sương] để lên sao thứ i + 1; một rồng trùng giống thay cho toàn bộ tinh thể
   sao: { toiDa: 5, them: .03, gia: [[500, 1], [1000, 2], [2000, 3], [3500, 4], [5000, 5]] },
   // Đủ sao và đủ cấp thì lên + rồi ++. trungThay: mỗi rồng trùng giống thay được mấy tinh thể
