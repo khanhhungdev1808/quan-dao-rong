@@ -38,17 +38,17 @@ const CB = {
 
   // ---------- Hệ số riêng của từng rồng: bù cho bộ kỹ năng mạnh yếu khác nhau, để mỗi con đứng đúng đường của độ hiếm. gia-lap.js can tự tìm
   rieng: {
-    lua: 1.02, bang: 1.037, cay: .997, dat: 1.025, sam: 1.142, nuoc: 1.042,
-    quang: .96, am: 1.139, 'cay-lua': 1.039, 'lua-bang': .915, 'dat-lua': .99, 'nuoc-lua': .893,
-    'nuoc-bang': 1.093, 'dat-cay': 1.028, 'cay-sam': 1.152, 'cay-nuoc': 1.064, 'quang-cay': .964, 'am-cay': 1.015,
-    'dat-nuoc': 1.009, 'sam-nuoc': .877, 'quang-lua': .992, 'lua-am': 1.034, 'bang-cay': .986, 'bang-dat': .987,
-    'sam-bang': 1.042, 'am-bang': 1.018, 'dat-sam': .909, 'dat-am': .929, 'am-sam': 1.11, 'nuoc-quang': .972,
-    'lua-sam': 1.002, 'sam-quang': .992, 'bang-quang': .986, 'dat-quang': 1.089, 'am-nuoc': 1.002, 'am-quang': .999,
-    truclam: .979, keobong: 1.043, dieugiay: .958, vuanh: 1, hainguyet: 1.151, xuyenson: .891,
-    cuuvi: 1.011, sonquan: .967, kiemhao: .968, luuly: .969, vamong: .974, hoaphung: 1.097,
-    lachong: .982, tinhha: .928, matvuong: .997, ngocdao: .929, mongdiep: .939, thientuc: 1.029,
-    thangvan: .953, macvu: .943, lucduc: .972, lanvu: .985, luongnghi: .979, cosuong: .997,
-    luusa: .963,
+    lua: 1.026, bang: 1.061, cay: 1.003, dat: 1.005, sam: 1.153, nuoc: 1.063,
+    quang: 0.955, am: 1.161, 'cay-lua': 1.035, 'lua-bang': 0.927, 'dat-lua': 0.987, 'nuoc-lua': 0.881,
+    'nuoc-bang': 1.109, 'dat-cay': 1.019, 'cay-sam': 1.147, 'cay-nuoc': 1.052, 'quang-cay': 0.97, 'am-cay': 1.028,
+    'dat-nuoc': 1.008, 'sam-nuoc': 0.889, 'quang-lua': 0.998, 'lua-am': 1.026, 'bang-cay': 0.987, 'bang-dat': 0.993,
+    'sam-bang': 1.033, 'am-bang': 1.017, 'dat-sam': 0.913, 'dat-am': 0.937, 'am-sam': 1.104, 'nuoc-quang': 0.961,
+    'lua-sam': 1.011, 'sam-quang': 0.984, 'bang-quang': 0.992, 'dat-quang': 1.111, 'am-nuoc': 0.989, 'am-quang': 0.991,
+    truclam: 0.99, keobong: 1.026, dieugiay: 0.963, vuanh: 1.002, hainguyet: 1.136, xuyenson: 0.89,
+    cuuvi: 1.015, sonquan: 0.962, kiemhao: 0.958, luuly: 0.973, vamong: 0.959, hoaphung: 1.092,
+    lachong: 1.019, tinhha: 0.911, matvuong: 0.996, ngocdao: 0.929, mongdiep: 0.938, thientuc: 1.017,
+    thangvan: 0.976, macvu: 0.937, lucduc: 0.961, lanvu: 0.965, luongnghi: 0.963, cosuong: 0.989,
+    luusa: 0.961,
   },
 
   // ---------- Độ khó: hệ số nhân máu và sức đánh của đối thủ máy
