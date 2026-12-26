@@ -25,12 +25,12 @@ const CB = {
 
   // ---------- Vai trò: nhân vào máu, sức đánh, phòng thủ
   vai: {
-    dodon: { mau: 1.30, danh: .88, thu: 1.20 },
-    dausi: { mau: 1.04, danh: .92, thu: 1.00 },
-    satthu: { mau: 0.94, danh: 1.11, thu: .90 },
-    phapsu: { mau: .86, danh: .98, thu: .90 },
-    khongche: { mau: 0.95, danh: 0.95, thu: .95 },
-    hotro: { mau: 1.05, danh: 1.05, thu: 1.00 },
+    dodon: { mau: 1.180, danh: 0.634, thu: 1.20 },
+    dausi: { mau: 0.989, danh: 0.874, thu: 1.00 },
+    satthu: { mau: 0.963, danh: 1.138, thu: .90 },
+    phapsu: { mau: 0.860, danh: 0.979, thu: .90 },
+    khongche: { mau: 0.972, danh: 0.972, thu: .95 },
+    hotro: { mau: 1.341, danh: 1.070, thu: 1.00 },
   },
   // ---------- Luật trận. can, xa: sức đánh thường; che: hàng sau còn người chắn; voi: cận chiến đứng sau; khac: số mũ của khắc hệ; nhon: hồi máu lần hai trong vòng; kiet: kiệt sức từ vòng kietVong
   tran: { noMo: 2, noMax: 4, noGia: 4, tangMax: 2, can: .5, xa: .44, che: .75, voi: .7, khac: .65, chimang: .08, chimangX: 1.5, khienMax: .5, nhon: .5, nhonKiet: .5, mau: .95, kietVong: 10, kiet: .06, vongMax: 30 },
@@ -38,24 +38,34 @@ const CB = {
 
   // ---------- Hệ số riêng của từng rồng: bù cho bộ kỹ năng mạnh yếu khác nhau, để mỗi con đứng đúng đường của độ hiếm. gia-lap.js can tự tìm
   rieng: {
-    lua: 1.026, bang: 1.061, cay: 1.003, dat: 1.005, sam: 1.153, nuoc: 1.063,
-    quang: 0.955, am: 1.161, 'cay-lua': 1.035, 'lua-bang': 0.927, 'dat-lua': 0.987, 'nuoc-lua': 0.881,
-    'nuoc-bang': 1.109, 'dat-cay': 1.019, 'cay-sam': 1.147, 'cay-nuoc': 1.052, 'quang-cay': 0.97, 'am-cay': 1.028,
-    'dat-nuoc': 1.008, 'sam-nuoc': 0.889, 'quang-lua': 0.998, 'lua-am': 1.026, 'bang-cay': 0.987, 'bang-dat': 0.993,
-    'sam-bang': 1.033, 'am-bang': 1.017, 'dat-sam': 0.913, 'dat-am': 0.937, 'am-sam': 1.104, 'nuoc-quang': 0.961,
-    'lua-sam': 1.011, 'sam-quang': 0.984, 'bang-quang': 0.992, 'dat-quang': 1.111, 'am-nuoc': 0.989, 'am-quang': 0.991,
-    truclam: 0.99, keobong: 1.026, dieugiay: 0.963, vuanh: 1.002, hainguyet: 1.136, xuyenson: 0.89,
-    cuuvi: 1.015, sonquan: 0.962, kiemhao: 0.958, luuly: 0.973, vamong: 0.959, hoaphung: 1.092,
-    lachong: 1.019, tinhha: 0.911, matvuong: 0.996, ngocdao: 0.929, mongdiep: 0.938, thientuc: 1.017,
-    thangvan: 0.976, macvu: 0.937, lucduc: 0.961, lanvu: 0.965, luongnghi: 0.963, cosuong: 0.989,
-    luusa: 0.961,
+    lua: 1.031, bang: 1.059, cay: 0.979, dat: 0.997, sam: 1.115, nuoc: 1.056,
+    quang: 0.98, am: 1.138, 'cay-lua': 1.011, 'lua-bang': 0.932, 'dat-lua': 0.998, 'nuoc-lua': 0.863,
+    'nuoc-bang': 1.085, 'dat-cay': 1.006, 'cay-sam': 1.162, 'cay-nuoc': 1.063, 'quang-cay': 0.941, 'am-cay': 1.03,
+    'dat-nuoc': 1.018, 'sam-nuoc': 0.887, 'quang-lua': 1.034, 'lua-am': 1.039, 'bang-cay': 0.997, 'bang-dat': 0.946,
+    'sam-bang': 1.006, 'am-bang': 1.033, 'dat-sam': 0.925, 'dat-am': 0.926, 'am-sam': 1.074, 'nuoc-quang': 0.955,
+    'lua-sam': 1.015, 'sam-quang': 0.993, 'bang-quang': 0.987, 'dat-quang': 1.083, 'am-nuoc': 0.991, 'am-quang': 0.983,
+    truclam: 1.007, keobong: 1.059, dieugiay: 0.937, vuanh: 1.033, hainguyet: 1.111, xuyenson: 0.894,
+    cuuvi: 1.033, sonquan: 0.979, kiemhao: 0.982, luuly: 0.988, vamong: 0.936, hoaphung: 1.088,
+    lachong: 1.032, tinhha: 0.91, matvuong: 1.013, ngocdao: 0.918, mongdiep: 0.953, thientuc: 1.045,
+    thangvan: 0.998, macvu: 0.945, lucduc: 0.964, lanvu: 0.967, luongnghi: 0.963, cosuong: 1.015,
+    luusa: 0.947,
   },
 
   // ---------- Độ khó: hệ số nhân máu và sức đánh của đối thủ máy
   doKho: {
-    ai: [[0.55,0.6,0.7,0.72,0.74],[0.928,0.908,0.816,0.745,0.724],[1.131,0.919,1.071,1.03,1.273],[1.008,1.008,1.008,1.06,1.029],[1.192,1.129,1.171,1.139,1.224],[1.049,1.028,1.018,1.018,1.185],[1.079,1.027,1.048,1.09,1.216],[0.935,0.925,0.925,0.946,1.038]],
-    tinhAnh: [1.011,1.105,1.053,1.063,1.063,1.063,1.084,0.99],
-    acMong: [[1.538,1.318,1.565,1.264,1.408,1.25,1.399,1.192],[1.61,1.403,1.628,1.318,1.506,1.291,1.479,1.246],[1.807,1.524,1.852,1.515,1.695,1.421,1.596,1.327]],
+    // ai[đảo][ải], tinhAnh[đảo], acMong[cấp][đảo]
+    ai: [[0.55, 0.6, 0.7, 0.689, 0.74],
+      [0.905, 0.896, 0.808, 0.67, 0.733],
+      [1.124, 0.929, 1.023, 1.048, 1.282],
+      [1.0, 0.998, 1.0, 1.012, 1.027],
+      [1.423, 1.353, 1.381, 1.347, 1.311],
+      [1.025, 1.006, 1.003, 0.999, 1.18],
+      [1.04, 0.988, 1.003, 0.996, 1.141],
+      [0.926, 0.911, 0.911, 0.93, 1.001]],
+    tinhAnh: [0.89, 1.086, 1.055, 1.025, 1.276, 1.043, 1.037, 0.975],
+    acMong: [[1.443, 1.298, 1.549, 1.245, 1.511, 1.234, 1.336, 1.154],
+      [1.528, 1.379, 1.639, 1.288, 1.607, 1.278, 1.432, 1.211],
+      [1.688, 1.512, 1.861, 1.489, 1.79, 1.407, 1.545, 1.279]],
     thap: [.645, .645], thapTuTang: 25, thapMoiTang: .03,
     thuThach: [.8, .94, 1.06],
     trumMau: 40, trumDanh: 1, trumHe: { lua: 1.2, sam: .95, am: .9, bang: 1, dat: .5, quang: 1, nuoc: 1.15, cay: .8 }, cuong: [1.8, 1.4],
