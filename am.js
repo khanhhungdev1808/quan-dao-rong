@@ -8,8 +8,13 @@ const Am = (() => {
   const load = u => R[u] ??= fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { delete R[u]; throw e; });
   const get = n => IX[n] ? load('am/tieng2.mp3').then(b => b.slice(IX[n][0], IX[n][0] + IX[n][1])) : load(`am/${n}.mp3`);
   const buf = async n => { if (B[n]) return B[n]; if (!ctx()) throw 0; const a = await get(n); return B[n] ??= await ac.decodeAudioData(a.slice(0)); };
-  const play = (n, { v = 1, rate = 1, d = 0, pan = 0 } = {}) => { if (!on || document.hidden || !ctx()) return; const t0 = ac.currentTime; buf(n).then(b => { if (ac.currentTime - t0 > .5 + d) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(out); } else g.connect(out); s.start(Math.max(ac.currentTime, t0 + d)); }).catch(() => {}); };
+  const play = (n, { v = 1, rate = 1, d = 0, pan = 0, tu = 0 } = {}) => { if (!on || document.hidden || !ctx()) return; const t0 = ac.currentTime; buf(n).then(b => { if (ac.currentTime - t0 > .5 + d) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(out); } else g.connect(out); if (tu > 0) { g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(v, ac.currentTime + .05); } s.start(Math.max(ac.currentTime, t0 + d), tu); }).catch(() => {}); };
   const stop = () => { if (!cur) return; const c = cur; cur = null; c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .25); c.s.stop(ac.currentTime + 1.4); };
+  // Tiếng riêng cho chiêu của từng rồng: am/c-<tên>.mp3, một tệp gồm cả lấy đà lẫn cú nổ. Số bên cạnh là giây mà cú nổ rơi vào trong tệp.
+  // cho: còn bao nhiêu giây nữa thì chiêu trúng đòn. Trận chạy 2x, 3x thì bỏ bớt đoạn đầu để cú nổ vẫn khớp hình
+  const RIENG = { loivuong: 1.95, thietgiap: 1.75, toanh: 1.75 };
+  const chieu = (k, cho, o = {}) => { const h = RIENG[k]; if (!h || !B['c-' + k]) return false; play('c-' + k, { ...o, d: Math.max(0, cho - h), tu: Math.max(0, h - cho) }); duck(cho + 1.2); return true; };
+  const sanChieu = L => new Set(L).forEach(k => RIENG[k] && buf('c-' + k).catch(() => {}));
   const music = n => { want = n; if (!mon || !ac || ac.state !== 'running') return; if (cur && cur.n === n) return; stop(); if (!n) return; buf('nhac-' + n).then(b => { if (want !== n || !mon || cur) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = .12; s.loopEnd = .12 + M[n]; g.gain.value = 0; g.gain.setTargetAtTime(n === 'dau' ? .4 : .34, ac.currentTime, .5); s.connect(g).connect(mus); s.start(0, .12); cur = { s, g, n }; }).catch(() => {}); };
   // Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên
   const wake = () => { if (!on && !mon || !ctx()) return; const go = () => { if (want && !cur) music(want); }; ac.state === 'running' ? go() : ac.resume().then(go).catch(() => {}); };
@@ -17,5 +22,5 @@ const Am = (() => {
   document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend().catch(() => {}) : wake(); });
   // Nhạc nhỏ xuống khi có chiêu cuối
   const duck = s => { if (!ac) return; const g = mus.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.3, t, .08); g.setTargetAtTime(1, t + s, .4); };
-  return { vol: (a, b) => { L = [a, b]; if (ac) { vT.gain.value = a; vN.gain.value = b; } }, play, music, duck, set: (a, b) => { on = a; mon = b; if (!mon) stop(); else if (ac) wake(); }, warm: l => (l || N).forEach(n => get(n).catch(() => {})) , names: N };
+  return { vol: (a, b) => { L = [a, b]; if (ac) { vT.gain.value = a; vN.gain.value = b; } }, play, music, duck, chieu, sanChieu, set: (a, b) => { on = a; mon = b; if (!mon) stop(); else if (ac) wake(); }, warm: l => (l || N).forEach(n => get(n).catch(() => {})) , names: N };
 })();
