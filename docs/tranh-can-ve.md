@@ -13,6 +13,7 @@ Không còn tranh nào đang chờ.
 | 8 biểu tượng | `img/bieu-tuong.webp`, ô 48 tới 55 | Hoa đào, lì xì, pháo hoa, đèn lồng, bông tuyết, cúp, huy hiệu, đầu lân |
 | 4 đồ trang trí Tết | `img/trang-tri.webp`, ô 23 tới 26 | Chậu mai vàng, Mâm bánh chưng, Cây nêu ngày Tết, Cổng hoa đào. Thuyền ra khơi dời sang ô 29 |
 | Quảng trường đêm Tết | `img/san/tet-rong.jpg`, `tet-doc.jpg` | Bảng sự kiện và sân đấu dịp Tết |
+| Huyễn Thuật | `img/thuc-tinh.webp` hàng 17, `rong/huyenthuat*`, `hu/c/huyenthuat*` | Rồng Thần thoại mới, đủ bốn dáng (tranh gốc quay phải, đã lật), ba hào quang, bốn phiến đá, cổng không gian, tia phép. Trứng tặng khi đủ 120 sao Vượt ải |
 | Tơ Ảnh | `img/thuc-tinh.webp` hàng 16, `rong/toanh*`, `hu/c/toanh*` | Rồng Huyền thoại mới, đủ bốn dáng, ba vòng tơ, tia tơ, tấm lưới và lưỡi hái cắt rời. Trạng thái mới Dính tơ nằm ở bảng `TT` trong `ky-nang.js` |
 | Lôi Vương | `img/thuc-tinh.webp` hàng 15, `rong/loivuong*`, `hu/c/loivuong*` | Rồng Thần thoại mới, đủ bốn dáng, ba hào quang, mây xoáy và cột sét. Trứng tặng khi thắng đủ 10 bậc Đấu trường |
 | Thiết Giáp | `img/thuc-tinh.webp` hàng 14, `rong/thietgiap*`, `hu/c/thietgiap*` | Rồng Huyền thoại mới, đủ bốn dáng, ba hào quang và đòn đánh. Vòng sáng của hai dạng thức tỉnh dựng lại từ chính tranh gốc, kiếm và khiên cắt rời để bay quanh |

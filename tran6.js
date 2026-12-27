@@ -127,6 +127,7 @@ const T6 = (() => {
     tt: (tr, u, [, e, tl = 1, lop], x) => { const g = u.p.khi === 'gaytt' && u.p.tt === e && u.p.lam[0][0] === 'tile' ? u.p.lam[0][1] : 1; if (x.t.hp > 0 && trung(tr, tl * g + (tl < 1 ? tr.cg[u.s].tt || 0 : 0))) datTT(tr, u, x.t, e, lop); },
     ttke: (tr, u, [, e], x) => { if (x.t && x.t.hp > 0) datTT(tr, u, x.t, e); },
     ttdich: (tr, u, [, e, , w]) => dich(tr, u).filter(v => w !== 'truoc' || !hang(v.o)).forEach(v => datTT(tr, u, v, e)),
+    dao: (tr, u, a, x) => { for (const c of new Set((x.dich || []).map(v => cot(v.o)))) { const L = dich(tr, u).filter(v => cot(v.o) === c); if (L.length !== 2 || L.some(v => v.trum)) continue; const o = L[0].o; L[0].o = L[1].o; L[1].o = o; gi(tr, 'dao', { u: L[0].id, t: L[1].id }); } },
     day: (tr, u, a, x) => { const i = tr.hang.indexOf(x.t.id); if (x.t.hp > 0 && i >= 0 && !x.t.vg.day) { x.t.vg.day = 1; gi(tr, 'day', { u: x.t.id }); } },
     hut: (tr, u, [, f], x) => hoi(tr, u, x.d * f, u),
     phan: (tr, u, [, f], x) => { const d = Math.min(x.t.hp - 1, Math.round(x.d * f)); if (d > 0) { x.t.hp -= d; gi(tr, 'phan', { u: u.id, t: x.t.id, d, hp: x.t.hp }); } },
@@ -207,9 +208,9 @@ const T6 = (() => {
     if (st) {
       const [, p, o = {}] = st, m = { chieu: 1, don: nh === 'don', boche: nh !== 'don', xuyen: o.xuyen, moino: o.moino }, tac = v => { const d = danh(tr, u, v, p, m); if (d && u.hp > 0) { if (o.hut) hoi(tr, u, d * o.hut, u); if (v.hp > 0) { chay(tr, u, kem, { t: v, d }); moc(tr, u, 'chieutrung', { t: v, d }, m); } } };
       if (lan) { const da = new Set(); for (let i = 0; i < lan && u.hp > 0; i++) { let L = nhan(tr, u, t); if (!L.length) break; if (kem.length) { const moi = L.filter(v => !da.has(v.id)); if (moi.length) L = moi; } const v = L[Math.floor(rnd(tr) * L.length)]; da.add(v.id); tac(v); } } else for (const v of muc) tac(v);
-      u.dem.danh = (u.dem.danh || 0) + 1; if (u.hp > 0) chay(tr, u, khac, { muc: [u] });
+      u.dem.danh = (u.dem.danh || 0) + 1; if (u.hp > 0) chay(tr, u, khac, { muc: [u], dich: muc });
     } else chay(tr, u, khac, { muc: muc.filter(v => v.hp > 0) });
-    moc(tr, u, 'chieu', st ? {} : { muc: muc.filter(v => v.hp > 0) }); tr.dangC = null; if (st && u.p.khi === 'ren') u.dem.giap = 0; if (u.p.khi === 'sauchieu') u.sauchieu = 1;
+    moc(tr, u, 'chieu', st ? {} : { muc: muc.filter(v => v.hp > 0) }); tr.dangC = null; if (u.p.khi === 'bethoigian' && u.hp > 0 && tr.het == null && !u.vg.them) { u.vg.them = 1; gi(tr, 'noitai', { u: u.id }); } if (st && u.p.khi === 'ren') u.dem.giap = 0; if (u.p.khi === 'sauchieu') u.sauchieu = 1;
   };
 
   // ---------- Máy tự chọn: chấm điểm từng hành động theo "một đòn thường đáng 1 điểm", rồi lấy cao nhất
@@ -229,6 +230,7 @@ const T6 = (() => {
       else if (v === 'tang') s += (c === 'doi' || !st ? (c === 'doi' ? B : muc) : [u]).filter(w => !w.st.tang).length * a * b * 1.5; else if (v === 'no') s += muc.reduce((n, w) => n + Math.min(a, tr.S.noMax - w.no) * (w.n.vai === 'dodon' ? .5 : .8), 0); else if (v === 'noit') s += a * Math.min(b, B.length - 1) * .75;
       else if (v === 'rut') s += muc.filter(w => w.no && !w.st.vungtam).length * a * .7 * K.khoa; else if (v === 'cuop') s += muc.some(w => w.no && !w.st.vungtam) ? 1.3 : 0; else if (v === 'rutkhien') s += Math.min(b, E.filter(w => w.no && !w.st.vungtam).length) * 1.4; else if (v === 'rutnhieu') s += Math.min(b, E.filter(w => w.no && !w.st.vungtam).length) * .7; else if (v === 'day') s += muc.filter(w => tr.hang.includes(w.id)).length * .2;
     }
+    if (L.some(v => v[0] === 'dao')) s += new Set(muc.map(w => cot(w.o))).size * .35 * K.khoa;
     if (st?.[2]?.hut) s += Math.min(u.max - u.hp, uoc(tr, u, muc[0], st[1], m) * st[2].hut) / goc * .8; return s;
   };
   // khon: 1 là luôn chọn tốt nhất, thấp hơn thì thỉnh thoảng chọn bừa. Dùng Math.random để không làm lệch hạt của trận
