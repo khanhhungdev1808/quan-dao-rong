@@ -1,6 +1,6 @@
 /* Giao diện kiểu gỗ và vàng: khung, cuộn giấy, huy hiệu 3D cho từng chức năng */
 :root{--ink:#3E2410;--cream:#FFF3D6;--wood:linear-gradient(180deg,#B06A32,#8A4A1E 45%,#6E3612);--gold:linear-gradient(180deg,#FFF0A8,#FFC93A 45%,#D98A12)}
-.gi{display:block;aspect-ratio:1;background:var(--bt) calc(var(--c)*14.2857%) calc(var(--r)*20%)/800% 600% no-repeat;flex:none}
+.gi{display:block;aspect-ratio:1;background:var(--bt) calc(var(--c)*14.2857%) calc(var(--r)*16.6667%)/800% 700% no-repeat;flex:none}
 .ic.gi{display:inline-block;width:1.55em;height:1.55em;margin:-.35em .1em -.42em -.15em;vertical-align:middle}
 .dot{background:linear-gradient(#FF6A4A,#C81E10);border:2px solid #FFF3D6;box-shadow:0 2px 4px rgba(60,10,0,.5);min-width:24px;height:24px;border-radius:12px;font:700 14px/20px var(--h);padding:0 5px;color:#fff}
 /* nút bấm */
