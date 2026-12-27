@@ -65,7 +65,7 @@ const T6 = (() => {
     let x = mult(u.el, t.k) ** tr.S.khac; if (x > 1) x *= 1 - (tr.cg[t.s].khac || 0); if (tr.vung === 'dat') x *= hang(u.o) ? hang(t.o) ? 1.05 : .945 : hang(t.o) ? 1 : .9; const p = u.p, q = t.p, dk = !p.neu || p.neu === 'thuong' && m.thuong || p.neu === 'dondau' && !u.dem.danh || p.neu === 'donthu3' && (u.dem.danh || 0) % 3 === 2;
     if (p.khi === 'danh' && dk && (!p.can || t.st[p.can]) && p.lam[0][0] === 'nhan') x *= p.lam[0][1];
     if (m.don && hang(t.o) && !m.boche && tr.u.some(w => w.s === t.s && w.hp > 0 && w.o === t.o - 3)) x *= tr.S.che;
-    if (q.khi === 'chiu' && q.lam[0][0] === 'nhan' && (!q.neu || q.neu === 'nuamau' && nuaMau(t) || q.neu === 'thuong' && m.thuong)) x *= q.lam[0][1]; if (q.khi === 'cauvong' && t.mau === 1) x *= q.chiu; if (t.st.dauan) x *= 1.15; if (u.hk.length) x *= mocX(tr, u, 'gay', t, m); if (t.hk.length) x *= mocX(tr, t, 'nhan', u, m); return x;
+    if (q.khi === 'chiu' && q.lam[0][0] === 'nhan' && (!q.neu || q.neu === 'nuamau' && nuaMau(t) || q.neu === 'thuong' && m.thuong)) x *= q.lam[0][1]; if (q.khi === 'cauvong' && t.mau === 1) x *= q.chiu; if (q.khi === 'ren') x *= 1 - q.giam * (t.dem.giap || 0); if (p.khi === 'ren' && m.chieu) x *= 1 + p.no * (u.dem.giap || 0); if (t.st.dauan) x *= 1.15; if (u.hk.length) x *= mocX(tr, u, 'gay', t, m); if (t.hk.length) x *= mocX(tr, t, 'nhan', u, m); return x;
   };
   const uoc = (tr, u, t, p, m) => sucDanh(tr, u) * p * heSo(tr, u, t, m) / (1 + t.thu * (t.st.vogiap ? .6 : 1) / 100);
   // Một đòn. Trả về sát thương trước khi trừ khiên, 0 nếu trượt. phu: sát thương do nội tại gây ra, không kích hoạt nội tại khác
@@ -85,6 +85,7 @@ const T6 = (() => {
     if (!m.phu) { u.dem.chuoi = (u.dem.chuoi || 0) + 1; t.dem.chuoi = 0; }
     if (t.hp > 0 && q.khi === 'mauxuong' && tiMau(t) < q.moc && (t.dem.moc || 0) < q.toida) { t.dem.moc = (t.dem.moc || 0) + 1; gi(tr, 'noitai', { u: t.id }); chay(tr, t, q.lam, {}); }
     if (!m.phu && q.khi === 'bitrung' && u.hp > 0 && (t.hp > 0 || q.lam[0][0] === 'phan') && (!q.neu || q.neu === 'canchien' && m.canchien || q.neu === 'chieu' && m.chieu) && !(q.moivong && t.vg.trung) && !(q.toida && (t.dem.trung || 0) >= q.toida) && trung(tr, q.tile ?? 1)) { t.vg.trung = 1; t.dem.trung = (t.dem.trung || 0) + 1; gi(tr, 'noitai', { u: t.id }); chay(tr, t, q.lam, { t: u, d }); }
+    if (!m.phu && t.hp > 0 && q.khi === 'ren' && (t.dem.giap || 0) < q.toi) { t.dem.giap = (t.dem.giap || 0) + 1; if (t.dem.giap === q.toi) gi(tr, 'noitai', { u: t.id }); }
     if (t.hp > 0) moc(tr, t, 'mauxuong', { t: u }); if (!m.phu && t.hp > 0 && u.hp > 0) moc(tr, t, 'bitrung', { t: u, d }, m); if (!m.phu) for (const h of u.hk) if (h.khi === 'hut' && dkMoc(tr, u, t, h, m)) hoi(tr, u, d * h.x, u);
     if (!m.phu && u.hp > 0) { const w = ban(tr, t).find(w => w.th === 'b' && w.k === 'kiemhao' && w !== t && cot(w.o) === cot(t.o) && !w.vg.thu); if (w) { w.vg.thu = 1; gi(tr, 'noitai', { u: w.id }); danh(tr, w, u, .2, { phu: 1 }); } }
     if (t.hp <= 0) guc(tr, t, u); else if (t.hp > 0) doiPha(tr, t); return d;
@@ -206,7 +207,7 @@ const T6 = (() => {
       if (lan) { const da = new Set(); for (let i = 0; i < lan && u.hp > 0; i++) { let L = nhan(tr, u, t); if (!L.length) break; if (kem.length) { const moi = L.filter(v => !da.has(v.id)); if (moi.length) L = moi; } const v = L[Math.floor(rnd(tr) * L.length)]; da.add(v.id); tac(v); } } else for (const v of muc) tac(v);
       u.dem.danh = (u.dem.danh || 0) + 1; if (u.hp > 0) chay(tr, u, khac, { muc: [u] });
     } else chay(tr, u, khac, { muc: muc.filter(v => v.hp > 0) });
-    moc(tr, u, 'chieu', st ? {} : { muc: muc.filter(v => v.hp > 0) }); tr.dangC = null; if (u.p.khi === 'sauchieu') u.sauchieu = 1;
+    moc(tr, u, 'chieu', st ? {} : { muc: muc.filter(v => v.hp > 0) }); tr.dangC = null; if (st && u.p.khi === 'ren') u.dem.giap = 0; if (u.p.khi === 'sauchieu') u.sauchieu = 1;
   };
 
   // ---------- Máy tự chọn: chấm điểm từng hành động theo "một đòn thường đáng 1 điểm", rồi lấy cao nhất
