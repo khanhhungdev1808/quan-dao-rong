@@ -81,6 +81,7 @@ const T6 = (() => {
     d = Math.max(1, Math.round(d)); const che = !m.phu && ban(tr, t).find(w => w !== t && w.th === 'b' && w.k === 'dat-cay'); let chia = 0; if (che && che.hp > d * CB.thucTinh.tanChe + 1) { chia = Math.round(d * CB.thucTinh.tanChe); d -= chia; }
     let con = d, chan = 0; const coKhien = t.sh > 0; if (t.sh && !m.xuyen) { chan = Math.min(t.sh, con); t.sh -= chan; con -= chan; } t.hp = Math.max(0, t.hp - con);
     gi(tr, 'danh', { u: u.id, t: t.id, d, chan, hp: t.hp, sh: t.sh, cm, khac: mult(u.el, t.k), kieu: m.phu ? 'phu' : m.chieu ? 'chieu' : 'thuong' });
+    if (!m.phu && t.st.to && con > 0) for (const w of ban(tr, t)) if (w !== t && w.hp > 0 && w.st.to) { gi(tr, 'to', { u: t.id, t: w.id }); truMau(tr, w, con * TT.to.lan, 'to'); }
     if (chia) truMau(tr, che, chia, 'che'); if (tr.vung === 'bang' && coKhien && !t.sh && !m.phu && u.hp > 1 && !t.dem.vo) { t.dem.vo = 1; const p = Math.min(u.hp - 1, Math.round(d * .15)); if (p > 0) { u.hp -= p; gi(tr, 'phan', { u: t.id, t: u.id, d: p, hp: u.hp }); } }
     if (!m.phu) { u.dem.chuoi = (u.dem.chuoi || 0) + 1; t.dem.chuoi = 0; }
     if (t.hp > 0 && q.khi === 'mauxuong' && tiMau(t) < q.moc && (t.dem.moc || 0) < q.toida) { t.dem.moc = (t.dem.moc || 0) + 1; gi(tr, 'noitai', { u: t.id }); chay(tr, t, q.lam, {}); }
@@ -222,7 +223,7 @@ const T6 = (() => {
     if (L[0][0] === 'hoisinh' && !u.dem.hs && tr.u.some(v => v.s === u.s && v.hp <= 0)) return 6 * K.cuu;
     const sl = lan ? lan / Math.max(1, muc.length) : 1;
     for (const [v, a, b, c] of L) {
-      if (v === 'st') for (const w of muc) s += dan(w, a, m, sl); else if (v === 'tt') s += muc.reduce((n, w) => n + (w.st[a] && !TT[a].lop || TT[a].khoa && w.st.tinh ? 0 : ({ chay: .7, doc: .45 * (c || 1), bang: 1.4, mong: 1.6, cam: w.no >= 3 ? 1.1 : .3, phong: .5, cham: .25, vogiap: .6, loa: .45, choang: 1.4 }[a] || .4) * (b ?? 1)), 0) * K.khoa * Math.min(1, sl);
+      if (v === 'st') for (const w of muc) s += dan(w, a, m, sl); else if (v === 'tt') s += muc.reduce((n, w) => n + (w.st[a] && !TT[a].lop || TT[a].khoa && w.st.tinh ? 0 : ({ chay: .7, doc: .45 * (c || 1), bang: 1.4, mong: 1.6, cam: w.no >= 3 ? 1.1 : .3, phong: .5, cham: .25, vogiap: .6, to: .55, loa: .45, choang: 1.4 }[a] || .4) * (b ?? 1)), 0) * K.khoa * Math.min(1, sl);
       else if (v === 'hoi') s += nhanBan(b).reduce((n, w) => n + Math.min(w.max - w.hp, w.max * a) / goc * (tiMau(w) < .4 ? 1.25 : .9), 0) * K.cuu; else if (v === 'khien') s += nhanBan(b).reduce((n, w) => n + Math.min(w.max * tr.S.khienMax - w.sh, w.max * a) / goc * (.55 + .3 * (1 - tiMau(w))), 0) * K.cuu;
       else if (v === 'tay') s += muc.reduce((n, w) => n + Math.min(a, Object.keys(w.st).filter(e => TT[e].xau).length), 0) * .5 * K.cuu; else if (v === 'khieu') s += u.st.khieu ? .2 : (tiMau(u) > .3 ? 1.4 : .5) * Math.min(1, E.length / 3) * K.cuu;
       else if (v === 'tang') s += (c === 'doi' || !st ? (c === 'doi' ? B : muc) : [u]).filter(w => !w.st.tang).length * a * b * 1.5; else if (v === 'no') s += muc.reduce((n, w) => n + Math.min(a, tr.S.noMax - w.no) * (w.n.vai === 'dodon' ? .5 : .8), 0); else if (v === 'noit') s += a * Math.min(b, B.length - 1) * .75;
