@@ -25,7 +25,7 @@ const CB = {
   // Giải đấu bạn bè: van là số ván mỗi cặp, it là số đội tối thiểu (thiếu thì mời đội khách), qua theo hạng
   giaiDau: { van: 5, it: 4, toiDa: 12, qua: [{ tc: 4, gem: 8 }, { tc: 3, gem: 5 }, { tc: 2, gem: 3 }, { tc: 1, gem: 2 }] },
   // Thức tỉnh: them là máu và sức đánh cộng thêm; rieng: [nhánh a, nhánh b] cho con cần số khác, do `gia-lap.js canthuc` chỉnh
-  thucTinh: { tuBac: 3, tanChe: .05, them: .05, rieng: { tinhha: [0.1, 0.07], thientuc: [0.05, 0.05], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07] },  vang: 5000, tinhThe: 5 },
+  thucTinh: { tuBac: 3, tanChe: .05, them: .05, rieng: { tinhha: [0.1, 0.07], thientuc: [0.05, 0.05], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07], nguyetgiai: [0.07, 0.01] },  vang: 5000, tinhThe: 5 },
   // Mỗi cấp rồng: máu và sức đánh tăng bao nhiêu so với cấp 1
   cap: { mau: .09, danh: .07 },
   lucChien: { goc: 1600, moiCapTT: .02 },
@@ -46,7 +46,7 @@ const CB = {
       'am-quang': [0.003, 0.022], truclam: [0.02, 0.006], keobong: [0.003, 0], dieugiay: [0.021, 0], vuanh: [0.019, 0], hainguyet: [0.023, 0.023],
       xuyenson: [0.023, 0.006], cuuvi: [0.013, 0.015], sonquan: [0.028, 0.003], kiemhao: [0.024, 0], luuly: [0.011, 0.002], vamong: [0.008, 0.002],
       hoaphung: [0.027, 0], matvuong: [0.009, 0.006], ngocdao: [0.032, 0.038], mongdiep: [0.02, 0.004], thientuc: [0.013, 0.001], thangvan: [0.02, 0],
-      macvu: [0.014, 0.033], lucduc: [0.001, 0.019], lanvu: [0.022, 0.013], luongnghi: [0.016, 0.018], cosuong: [0.024, 0.006], luusa: [0.041, 0.033],
+      macvu: [0.014, 0.033], lucduc: [0.001, 0.019], lanvu: [0.022, 0.013], luongnghi: [0.016, 0.018], cosuong: [0.024, 0.006], luusa: [0.041, 0.033], nguyetgiai: [0.014, 0.029],
     },
   },
 
@@ -75,7 +75,7 @@ const CB = {
     cuuvi: 1.033, sonquan: 0.979, kiemhao: 0.982, luuly: 0.988, vamong: 0.936, hoaphung: 1.088,
     lachong: 1.032, tinhha: 0.91, matvuong: 1.013, ngocdao: 0.918, mongdiep: 0.953, thientuc: 1.045,
     thangvan: 0.998, macvu: 0.945, lucduc: 0.964, lanvu: 0.967, luongnghi: 0.963, cosuong: 1.015,
-    luusa: 0.947,
+    luusa: 0.947, nguyetgiai: 1.066,
   },
 
   // ---------- Độ khó: hệ số nhân máu và sức đánh của đối thủ máy
@@ -154,4 +154,5 @@ CB.moc = {
   luongnghi: [['Nóng gặp lạnh', 'gay', { neu: ['chieu', 'cham'], x: 1.2 }], ['Âm dương hợp nhất', 'chieutrung', { neu: ['chay', 'cham'], lam: _m('dam', .3) }], ['Anh đỡ cho em', 'nhan', { neu: ['nuamau'], x: .88 }], ['Hai đầu cùng cắn', 'trung', { tile: .4, lam: _m('ban', .25) }]],
   cosuong: [['Băng nứt', 'chieutrung', { tile: .35, lam: _tt('vogiap') }], ['Tuyết phủ lưng', 'chieu', { lam: _m('khien', .13, 'minh') }], ['Hơi thở băng giá', 'bitrung', { tile: .35, lam: _tt('cham') }], ['Dẫn đàn', 'cuoivong', { moi: 2, lam: _m('khien', .06, 'truoc') }]],
   luusa: [['Săn mồi', 'chieugiet', { lam: _m('no', 1, 'minh') }], ['Ngòi xuyên giáp', 'xuyen', { neu: ['chieu'] }], ['Nọc lửa', 'trung', { tile: .35, lam: _tt('chay') }], ['Đòn chí tử', 'cm', { x: .3 }]],
+  nguyetgiai: [['Triều cường', 'chieu', { lam: _m('khien', .05, 'doi') }], ['Kẹp không buông', 'chieutrung', { tile: .4, lam: _tt('phong') }], ['Mai trăng', 'nhan', { neu: ['cokhien'], x: .86 }], ['Trăng mọc lại', 'cuoivong', { moi: 2, lam: _m('hoi', .05, 'minh') }]],
 };
