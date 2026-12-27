@@ -12,9 +12,9 @@ const Am = (() => {
   const stop = () => { if (!cur) return; const c = cur; cur = null; c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .25); c.s.stop(ac.currentTime + 1.4); };
   // Tiếng riêng cho chiêu của từng rồng: am/c-<tên>.mp3, một tệp gồm cả lấy đà lẫn cú nổ. Số bên cạnh là giây mà cú nổ rơi vào trong tệp.
   // cho: còn bao nhiêu giây nữa thì chiêu trúng đòn. Trận chạy 2x, 3x thì bỏ bớt đoạn đầu để cú nổ vẫn khớp hình
-  const RIENG = { loivuong: 1.95, thietgiap: 1.75, toanh: 1.75 };
+  const RIENG = { ...Object.fromEntries(BK.map(k => [k, 1.95])), thietgiap: 1.75, toanh: 1.75 };
   const chieu = (k, cho, o = {}) => { const h = RIENG[k]; if (!h || !B['c-' + k]) return false; play('c-' + k, { ...o, d: Math.max(0, cho - h), tu: Math.max(0, h - cho) }); duck(cho + 1.2); return true; };
-  const sanChieu = L => new Set(L).forEach(k => RIENG[k] && buf('c-' + k).catch(() => {}));
+  const sanChieu = L => { const S = new Set(L); for (const n in B) if (n.startsWith('c-') && !S.has(n.slice(2))) { delete B[n]; delete R[`am/${n}.mp3`]; } S.forEach(k => RIENG[k] && buf('c-' + k).then(() => { delete R[`am/c-${k}.mp3`]; }).catch(() => {})); };
   const music = n => { want = n; if (!mon || !ac || ac.state !== 'running') return; if (cur && cur.n === n) return; stop(); if (!n) return; buf('nhac-' + n).then(b => { if (want !== n || !mon || cur) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; s.loopStart = .12; s.loopEnd = .12 + M[n]; g.gain.value = 0; g.gain.setTargetAtTime(n === 'dau' ? .4 : .34, ac.currentTime, .5); s.connect(g).connect(mus); s.start(0, .12); cur = { s, g, n }; }).catch(() => {}); };
   // Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên
   const wake = () => { if (!on && !mon || !ctx()) return; const go = () => { if (want && !cur) music(want); }; ac.state === 'running' ? go() : ac.resume().then(go).catch(() => {}); };

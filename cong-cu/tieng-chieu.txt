@@ -1,0 +1,64 @@
+lua | campfire-2:0-1.6 >-1.5 -9 x.8; matchstick-3 @-1.1 -4 x.6; whoosh-slow-hard @-.5 -4 x.8; whoosh-3:.6-2 >-1.2 -12; fb @0 -2 x1.35; firework-2 @0 -4 x.7; whoosh-slow-hard @.12 -3 x.6; cinematic-slam-big @0 -4; campfire-1:1-3 >.2 -6
+bang | wind-2:1.5-4 >-1.5 -12; ice-1 @-1.0 -6; ice-2 @-.45 -4; ice-1 @0 0 x.7; impactGlass_heavy_001 @0 -3; porcelain-2 @.08 -6; shimmer-long-sparkle @.1 -14; cinematic-slam-big @0 -5; _bang2 @0 -8
+cay | leaves-2 @-1.0 -4; creak2 @-.6 -4 x.7; wood_chop-1 @0 0 x.7; twig_snap-2 @.1 -6; leaves-4 @.15 -6; cinematic-slam-big @0 -6; _cay2 @0 -6
+dat | bass-rumble-short >-1.4 -6; ground_slam-1 @-.9 -6 x.7; ground_slam-1 @-.45 -4 x.7; impactMining_000 @0 0 x.8; impactMining_003 @.18 -3; cinematic-slam-massive @0 -2; explosionCrunch_001 @.05 -4; _dat2 @0 -6
+sam | electric-1:2.8-4.2 >-1.4 -7 x1.2; zap2 @-.5 -12 x.6; lb @0 0 x1.15; _sam2 @0 -3; lb @.2 -5 x1.3; cinematic-thunder-big @0 -2
+nuoc | water_flow-1:0-1.6 >-1.5 -12; ocean_wave-1 @-.25 -3 x.8; ocean_wave-2 @0 0 x.75; splash-3 @.1 -2; cinematic-slam-big @0 -4; _nuoc2 @0 -6
+quang | chime-3 @-1.2 -12; shimmer-long-bright @-.75 -12; riser-1s-soft @-.05 -14; impactBell_heavy_001 @0 -3 x.8; cinematic-drum-big @0 -3; shimmer-long-bright @.02 -8; _quang2 @0 -4
+am | whoosh-slow-soft @-1.1 -8; wing_flap-2 @-.7 -4; wing_flap-2 @-.45 -4; wing_flap-2 @-.22 -4; reverse-whoosh-long-strong @-.08 -8; cinematic-slam-massive @0 -3; _am2 @0 -3; tq @0 -8 x.7
+cay-lua* | campfire-3 >-1.4 -8; lua1:0-1.4 >-1.4 -14; magic-4 @-.5 -8; chime-1 @0 -4; shimmer-medium-soft @0 -7; _cay @0 -5
+lua-bang | hiss-4 @-1 -14 x.6; wind-3 @-.5 -5; appear-poof @0 0 x.6; whoosh-slow-hard @0 -5 x.7; firework-1 @0 -8 x.6; cinematic-slam-big @0 -7
+dat-lua* | bubbles-1:0-2 >-1.5 -5 x.6; bass-rumble-short >-1.2 -6; impactMining_001 @0 0 x.7; forceField_001 @.08 -3 x.7; hiss-1 @.1 -8 x.6; campfire-2 >.2 -10; cinematic-slam-big @0 -4
+lua-sam | whoosh-slow-hard @-.9 -6 x.7; faller-1s-strong >-1.05 -10; fb @0 0; explosionCrunch_003 @.2 -3; explosionCrunch_001 @.4 -5; lb @.02 -7; cinematic-slam-massive @0 -4
+nuoc-lua* | bubbles-1:0-2 >-1.5 -5; water_flow-1:0-1.6 >-1.2 -13; hiss-2 @-.3 -16 x.7; splash-5 @0 -6; chime-4 @.02 -6; shimmer-medium-soft @0 -7
+quang-lua | lua1:0-1.6 >-1.45 -6; riser-1s-strong @-.05 -14; fb @0 -2; impactBell_heavy_000 @0 -5 x.7; cinematic-slam-big @0 -4; shimmer-long-bright @.1 -12
+lua-am | lua1:0-1.6 >-1.4 -5 x.75; wolf_howl-2:0-1.4 >-1.4 -16 x.6; fb @0 -4 x.8; tq @0 -8 x.6; _am2 @0 -4; cinematic-slam-massive @0 -5
+bang-cay* | shimmer-long-soft @-.9 -10; splash-1 @-.45 -14; ding-4 @0 -4; forceField_002 @0 -4; chime-2 @.15 -7
+bang-dat* | ice-2 @-.95 -6; impactGlass_medium_002 @-.5 -4; impactGlass_medium_000 @-.25 -3; impactGlass_heavy_001 @0 0 x.8; impactPlate_heavy_000 @0 -3; shimmer-long-sparkle @0 -11
+sam-bang | wind-2:1.4-4 >-1.6 -4; ice-3 @0 -2; whoosh-slow-hard @0 -4 x.7; lb @0 -7; wind-1:1.8-4.4 >-.1 -7; cinematic-slam-big @0 -3
+nuoc-bang | ocean_wave-1 @-.35 -3 x.8; ice-1 @0 0 x.7; impactGlass_heavy_004 @0 -3; ice-4 @.2 -4; cinematic-slam-big @0 -4; _bang2 @0 -8
+bang-quang* | shimmer-long-soft @-1.1 -10; magic-5 @-.4 -10; shimmer-long-bright @0 -5; chime-3 @0 -7; _quang @0 -8
+am-bang | breath-3 >-1.5 -4 x.6; wind-3 @-.4 -5; ice-2 @0 -1 x.7; tq @0 -8 x.8; _am2 @0 -6; cinematic-slam-big @0 -5
+dat-cay* | creak2 @-1.0 -3 x.6; creak1 @-.5 -3 x.6; ground_slam-4 @0 -1 x.6; impactPlank_medium_001 @0 -3 x.6; leaves-2 @.1 -7; _cay @0 -8
+cay-sam* | shimmer-short-sparkle @-1.2 -12; shimmer-short-sparkle @-.8 -11 x1.1; shimmer-short-sparkle @-.45 -10 x1.2; magic-2 @0 -5; shimmer-medium-sparkle @0 -7; electric-1:3.2-3.6 >-.05 -18
+cay-nuoc* | water_flow-1:0-1.6 >-1.5 -11; bubbles-2 @-.9 -7; bubbles-2 @-.5 -6 x1.2; splash-1 @0 -10; chime-4 @0 -5; leaves-1 @.1 -14
+quang-cay* | leaves-1 @-1 -12; magic-4 @-.3 -8; chime-1 @0 -4; shimmer-long-bright @.05 -8; ding-3 @.18 -9
+am-cay | squish-2 @-.9 -6 x.6; creak3 @-.5 -4 x.6; squish-1 @0 0 x.5; chop_food-4 @0 -2 x.5; bubbles-1:0-2 >.1 -9 x.6; cinematic-slam-big @0 -4; _cay2 @0 -5
+dat-sam | bass-rumble-medium >-1.5 -3; ground_slam-1 @-.5 -6 x.6; impactMining_003 @0 0 x.7; lb @0 -4; ground_slam-2 @.15 -4; explosionCrunch_002 @.2 -4; cinematic-slam-massive @0 -1
+dat-nuoc* | bubbles-1:0-1.6 >-1.4 -8; ocean_wave-2 @-.35 -7; impactMining_002 @0 -2; forceField_000 @0 -2; splash-3 @0 -8
+dat-quang* | impactMetal_heavy_001 @-.9 -6; impactMetal_heavy_001 @-.45 -4; impactBell_heavy_001 @0 0 x.7; cinematic-metal-big @0 -2; shimmer-medium-bright @.05 -11
+dat-am | bass-rumble-short >-1.4 -5; impactGlass_medium_003 @-1.0 -5 x.7; impactGlass_medium_001 @-.6 -4 x.6; reverse-whoosh-short-strong @-.15 -3 x.8; impactGlass_heavy_001 @0 0 x.6; porcelain-2 @0 -1 x.6; explosionCrunch_000 @0 -1; knifeSlice @.03 -5 x.6; impactGlass_heavy_004 @.14 -3 x.7; cinematic-slam-massive @0 -3
+sam-nuoc | wind-2:1.2-4 >-1.6 -3; water_flow-1:0-1.6 >-1.2 -11; ocean_wave-2 @0 -1; lb @0 -5; wind-1:2-4.6 >-.1 -6; cinematic-slam-big @0 -3
+sam-quang | drum-2 @-1.35 -8; drum-2 @-.86 -6; drum-2 @-.4 -4; drum-2 @-.2 -3; drum-1 @0 -2; cinematic-drum-big @-1.35 -9; cinematic-drum-big @-1.1 -8; cinematic-drum-big @-.86 -7; cinematic-drum-big @-.62 -6; cinematic-drum-big @-.4 -5; cinematic-drum-big @-.2 -4; cinematic-drum-massive @0 0; drum-3 @0 -2; lb @0 -4; cinematic-thunder-big @0 -4
+am-sam | electric-1:3-4.2 >-1.3 -9 x.7; lb @0 0 x.75; _am2 @0 -5; cinematic-thunder-big @0 -2; tq @0 -9 x.8
+nuoc-quang* | shimmer-long-soft @-1 -10; impactPlate_medium_004 @-.25 -6 x.7; forceField_002 @0 -2; impactBell_heavy_000 @0 -8; shimmer-long-bright @0 -9
+am-nuoc | bubbles-4:1-3 >-1.5 -7 x.6; squish-2 @-.55 -5 x.5; whip-1 @0 0 x.6; splash-4 @0 -2 x.6; _am2 @0 -4; cinematic-slam-massive @0 -4
+am-quang | spaceEngineLow_003:0-1.6 >-1.6 -8; riser-1s-strong @-.05 -13; impactBell_heavy_001 @0 -3 x.6; _am2 @0 -3; cinematic-slam-massive @0 -2; shimmer-long-bright @.1 -13
+truclam | impactWood_heavy_003 @-1 -6; impactWood_heavy_003 @-.7 -5; move-spin @-.2 -5 x.7; impactPlank_medium_000 @0 0 x.8; wood_chop-1 @0 -3 x.8; leaves-1 @.1 -9; impactPunch_heavy_000 @0 -2; cinematic-slam-big @0 -6
+keobong* | pop-large-in @-1.1 -7; pop-medium-in @-.75 -7; pop-small-in @-.42 -7; magic-5 @0 -4; shimmer-long-sparkle @0 -8; spring-1 @.05 -14; ding-2 @.1 -9
+dieugiay | cloth1 @-1 -2; whoosh-medium-hard @-.55 -3; whoosh-fast-hard @-.2 -1; knifeSlice2 @0 0; paper-3 @.05 -8; kb @0 -6; whoosh-fast-hard @.2 -4; cinematic-slam-big @0 -7
+vuanh | page_turn-5 @-1 -2; whoosh-medium-soft @-.5 -5; swish-hard @-.18 -3; knifeSlice @0 -1; page_turn-5 @0 -4; whoosh-fast-hard @.15 -3; shimmer-medium-soft @.05 -11; cinematic-drum-big @0 -7
+hainguyet | shimmer-long-soft @-1.1 -12; ocean_wave-1 @-.5 -6; ocean_wave-4 @0 0; chime-2 @0 -9; cinematic-slam-big @0 -4; _nuoc2 @0 -7
+xuyenson | drill-1:0-1.3 >-1.1 -8 x.8; move-spin @-.25 -6; impactMining_004 @0 0 x.8; explosionCrunch_003 @0 -3; dig-1 @.1 -8; cinematic-slam-big @0 -2
+cuuvi | whoosh-slow-soft @-1.1 -8; lua1:0-1.2 >-1.3 -13 x1.3; magic-1 @-.25 -7 x.7; whip-1 @0 -3 x.8; _am2 @0 -4; shimmer-long-soft @0 -11 x.8; cinematic-slam-big @0 -6
+sonquan | roar-2 >-1.5 0 x1.05; knifeSlice @0 -1 x.8; kb @0 -4; impactPunch_heavy_001 @0 -1; knifeSlice2 @.12 -4 x.8; cinematic-slam-big @0 -2
+kiemhao | drawKnife2 @-1.15 0 x.8; whoosh-fast-hard @-.1 -3; knifeSlice @0 0 x.7; kb @0 0; cinematic-metal-big @0 -3; fb @.16 -9
+luuly* | impactGlass_light_000 @-1.1 -7; impactGlass_light_001 @-.75 -6; impactGlass_light_002 @-.4 -5; impactGlass_medium_001 @0 -2; shimmer-long-sparkle @0 -6; forceField_003 @0 -5
+vamong* | heartbeat-1 >-1.45 -3; breath-2 @-.4 -9 x.6; magic-4 @0 -6 x.7; chime-3 @0 -6 x.8; shimmer-medium-soft @.05 -10 x.8
+hoaphung | lua1 >-1.5 -3; canh >-1.35 -2; fb @0 0; _lua2 @0 -6; cinematic-slam-massive @0 -2; campfire-2 >.3 -8
+lachong* | drum-1 @-1.4 -8; drum-1 @-1.0 -6; drum-1 @-.65 -5; drum-1 @-.36 -4; drum-1 @-.12 -3; clang-1 @0 -3 x.6; drum-3 @-1.4 -10; drum-3 @-1.2 -9; drum-3 @-1.0 -8; drum-3 @-.82 -7; drum-3 @-.65 -6; drum-3 @-.5 -6; drum-3 @-.36 -5; drum-3 @-.23 -4; drum-3 @-.12 -4; impactBell_heavy_001 @0 0 x.6; cinematic-metal-massive @0 -1; cinematic-drum-massive @0 0; cinematic-drum-big @.35 -4; cinematic-drum-big @.7 -6
+tinhha | spaceEngineLow_003:0-1.7 >-1.65 -4; shimmer-long-sparkle @-1.1 -14; riser-1s-strong @-.06 -10; cinematic-slam-massive @0 0; lowFrequency_explosion_000 @0 0; portal-4 @0 -2 x.7; shimmer-long-bright @.15 -9; faller-2s-soft >.1 -16
+thientuc | drawKnife1 @-1.35 -6; drawKnife2 @-1.15 -6; drawKnife1 @-.96 -5 x1.2; drawKnife2 @-.78 -5 x1.2; whoosh-fast-hard @-.38 -3; whoosh-fast-hard @-.24 -3 x1.1; whoosh-fast-hard @-.11 -3 x1.2; knifeSlice @0 0 x.7; kb @0 1; knifeSlice2 @.12 -3; knifeSlice @.24 -5 x.9; cinematic-slam-massive @0 -2; cinematic-metal-big @0 -6
+thienco | mechanical-ratchet-heavy @-1.35 -5; mechanical-lock-heavy @-1.0 -2; spaceEngineSmall_001:0-1.3 >-1.0 -10 x1.3; riser-1s-strong @-.05 -9; GAM:.05-1.4 >-1.4 -9 x.75; laserLarge_001 @0 0 x.7; laserLarge_000 @0 -2 x.5; explosionCrunch_004 @0 0; cinematic-slam-massive @0 0; mechanical-latch-heavy @.55 -4
+lucduc | wing_flap-2 @-1.25 0 x.7; wing_flap-2 @-.85 0 x.7; GAM:.05-1.9 >-1.35 -7 x1.35; whoosh-slow-hard @-.35 -6; riser-1s-soft @-.05 -14; shimmer-long-bright @0 -4; impactGlass_medium_002 @0 -3; cinematic-slam-massive @0 -1; _quang2 @0 -3; chime-1 @.1 -10
+luongnghi | lua1:0-1.6 >-1.5 -5; GAM:.05-1.5 >-1.45 -5 x.95; wind-3 @-.6 -9; fb @0 0; ice-1 @.02 0 x.7; impactGlass_heavy_001 @.02 -2; hiss-1 @.15 -5 x.6; cinematic-slam-massive @0 -2
+macvu | pour-2:.4-2 >-1.4 -9 x.7; GAM:.05-1.3 >-1.4 -6 x.8; cloth4 @-.5 -3 x.6; whoosh-medium-hard @-.22 -4 x.7; splash-4 @0 0 x.5; splash-5 @0 -3 x.5; impactSoft_heavy_000 @0 -1; _am2 @0 -7; cinematic-slam-massive @0 -3
+nguyetgiai | bass-rumble-short >-1.4 -8; ocean_wave-1 @-.35 -2 x.75; GAM:.05-1.9 >-1.35 -9 x1.5; ocean_wave-4 @0 0 x.8; impactPlank_medium_004 @-.02 0 x.8; twig_snap-1 @0 -4 x.6; splash-3 @.1 -4 x.8; cinematic-slam-massive @0 -1
+luusa | wind-2:1.2-4 >-1.6 -4; rain-3:0-1.5 >-1.5 -18; whip-1 @-.06 0 x.6; impactMining_001 @0 0 x.8; explosionCrunch_001 @0 -2; fb @.1 -9; dig-1 @.12 -8; cinematic-slam-massive @0 -2
+lanvu | hoof @-1.5 -9; hoof @-1.4 -11; hoof @-1.31 -8; hoof @-1.12 -8; hoof @-1.03 -10; hoof @-.95 -7; hoof @-.76 -6; hoof @-.68 -8; hoof @-.6 -5; hoof @-.42 -4; hoof @-.34 -6; hoof @-.26 -3; hoof @-.1 -3; lb @0 0; cinematic-thunder-massive @0 -1; _sam2 @0 -8
+matvuong* | bee-4:.3-1.7 >-1.5 -9; pour-2:.4-1.4 >-1.0 -10 x.6; squish-4 @0 -4 x.5; forceField_001 @0 0; cinematic-drum-big @0 -5; chime-4 @0 -11
+ngocdao | drawKnife1 @-1.05 0; reverse-whoosh-short-strong @-.18 -4; knifeSlice2 @0 0 x.8; kb @0 -2; knifeSlice @.12 -2; impactBell_heavy_003 @0 -8; cinematic-slam-big @0 -4
+mongdiep | wing_flap-2 @-1.2 -11 x1.5; wing_flap-2 @-1 -11 x1.5; shimmer-long-sparkle @-.85 -9; magic-3 @-.2 -7 x.8; portal-1 @0 -3 x.7; shimmer-long-soft @0 -7 x.7; cinematic-drum-big @0 -7
+thangvan* | pour-2:.4-2 >-1.5 -9; leaves-2 @-.6 -10; water_flow-1:0-1.4 >-1 -11; chime-1 @0 -5 x.9; splash-1 @0 -14; magic-4 @0 -10; cinematic-drum-big @0 -11
+cosuong | ground_slam-4 @-1.15 -2 x.5; ground_slam-4 @-.6 -1 x.5; roar-3 >-1.3 -6 x.8; ice-1 @0 0 x.6; impactGlass_heavy_004 @0 -3; impactMining_000 @0 -1 x.7; cinematic-slam-massive @0 0; ice-2 @.25 -4 x.8
+huyenthuat | transform-morph @-1.1 -4 x.7; spaceEngineLow_001:0-1.4 >-1.45 -8; GAM:.05-1.7 >-1.4 -7 x1.2; reverse-whoosh-long-strong @-.1 -5; portal-4 @0 0 x.6; impactGlass_heavy_001 @0 0; porcelain-2 @.06 -2 x.7; faller-1s-strong >.1 -13 x.7; shimmer-long-sparkle @0 -12; cinematic-slam-massive @0 -2
