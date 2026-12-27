@@ -11,8 +11,21 @@ const CB = {
   sao: { toiDa: 5, them: .03, gia: [[500, 1], [1000, 2], [2000, 3], [3500, 4], [5000, 5]] },
   // Đủ sao và đủ cấp thì lên + rồi ++. trungThay: mỗi rồng trùng giống thay được mấy tinh thể
   bac: { toiDa: 2, them: .08, gia: [[10000, 8], [25000, 14]], trungThay: 2 },
+  // tuBac: từ độ hiếm này mới thức tỉnh được (3 là Huyền thoại). Rồng thấp hơn đã thức tỉnh từ trước thì giữ nguyên. tanChe: phần sát thương Cổ Thụ nhánh Tán Che gánh thay đồng đội
+  // Kinh tế. Vàng thừa đổi được Tinh thể, mỗi ngày chỉ vài viên và viên sau đắt hơn viên trước
+  // tranDau: số trận thắng đầu ngày được thưởng thêm, mỗi trận bằng chừng này phút vàng của cả đàn (ít nhất `it`), đủ số trận thì thêm tinh thể
+  // tuan: [điểm, quà]. Mỗi nhiệm vụ ngày xong được 1 điểm, mở rương cuối ngày thêm 1
+  kinhTe: { choSuong: [4000, 12000], tranDau: { so: 5, phut: 12, it: 150, tc: 1 }, tuan: [[8, { gold: 3000, tc: 1 }], [18, { gem: 5, tc: 2 }], [30, { gem: 10, tc: 4 }]] },
+  // Sự kiện. thang: vật phẩm mỗi trận thắng, tranNgay: tối đa mỗi ngày từ đánh trận, nhiemVu: mỗi nhiệm vụ ngày, mo: gom đủ chừng này thì được mở một túi
+  // tran: ba mức đấu mỗi ngày của sự kiện lớn [tên, cấp, sức, vật phẩm]
+  suKien: { thang: 4, tranNgay: 60, nhiemVu: 5, mo: 25, soRongHe: 3, tran: [['Vui', 10, .75, 15], ['Rộn ràng', 20, .85, 25], ['Tưng bừng', 20, 1.15, 40]],
+    mocMua: [[30, { gold: 3000 }], [80, { tc: 2 }], [150, { gem: 6 }], [260, { deco: 1 }], [420, { tc: 4 }], [600, { gold: 15000, gem: 12 }], [850, { trung: 1 }]],
+    mocHe: [[20, { gold: 2000 }], [50, { tc: 1 }], [90, { gem: 4 }], [150, { tc: 2 }], [220, { trung: 1 }]],
+    tui: [[34, 'gold'], [26, 'fruit'], [22, 'gem'], [14, 'tc'], [4, 'nhieu']] },
+  // Giải đấu bạn bè: van là số ván mỗi cặp, it là số đội tối thiểu (thiếu thì mời đội khách), qua theo hạng
+  giaiDau: { van: 5, it: 4, toiDa: 12, qua: [{ tc: 4, gem: 8 }, { tc: 3, gem: 5 }, { tc: 2, gem: 3 }, { tc: 1, gem: 2 }] },
   // Thức tỉnh: them là máu và sức đánh cộng thêm; rieng: [nhánh a, nhánh b] cho con cần số khác, do `gia-lap.js canthuc` chỉnh
-  thucTinh: { them: .05, rieng: { tinhha: [0.1, 0.07], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07] },  vang: 5000, tinhThe: 5 },
+  thucTinh: { tuBac: 3, tanChe: .05, them: .05, rieng: { tinhha: [0.1, 0.07], thientuc: [0.05, 0.05], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07] },  vang: 5000, tinhThe: 5 },
   // Mỗi cấp rồng: máu và sức đánh tăng bao nhiêu so với cấp 1
   cap: { mau: .09, danh: .07 },
   lucChien: { goc: 1600, moiCapTT: .02 },
@@ -68,18 +81,9 @@ const CB = {
   // ---------- Độ khó: hệ số nhân máu và sức đánh của đối thủ máy
   doKho: {
     // ai[đảo][ải], tinhAnh[đảo], acMong[cấp][đảo]
-    ai: [[0.55, 0.6, 0.7, 0.689, 0.74],
-      [0.905, 0.896, 0.808, 0.67, 0.733],
-      [1.124, 0.929, 1.023, 1.048, 1.282],
-      [1.0, 0.998, 1.0, 1.012, 1.027],
-      [1.423, 1.353, 1.381, 1.347, 1.311],
-      [1.025, 1.006, 1.003, 0.999, 1.18],
-      [1.04, 0.988, 1.003, 0.996, 1.141],
-      [0.926, 0.911, 0.911, 0.93, 1.001]],
+    ai: [[0.55, 0.6, 0.7, 0.689, 1.256], [0.905, 0.896, 0.808, 0.67, 1.017], [1.124, 0.929, 1.023, 1.048, 1.438], [1, 0.998, 1, 1.012, 1.312], [1.423, 1.353, 1.381, 1.347, 1.291], [1.025, 1.006, 1.003, 0.999, 1.164], [1.04, 0.988, 1.003, 0.996, 1.185], [0.926, 0.911, 0.911, 0.93, 1.037]],
     tinhAnh: [0.89, 1.086, 1.055, 1.025, 1.276, 1.043, 1.037, 0.975],
-    acMong: [[1.443, 1.298, 1.549, 1.245, 1.511, 1.234, 1.336, 1.154],
-      [1.528, 1.379, 1.639, 1.288, 1.607, 1.278, 1.432, 1.211],
-      [1.688, 1.512, 1.861, 1.489, 1.79, 1.407, 1.545, 1.279]],
+    acMong: [[1.296, 1.296, 1.494, 1.185, 1.433, 1.21, 1.317, 1.169], [1.286, 1.306, 1.515, 1.164, 1.408, 1.169, 1.332, 1.164], [1.413, 1.444, 1.692, 1.327, 1.581, 1.251, 1.423, 1.251]],
     thap: [.645, .645], thapTuTang: 25, thapMoiTang: .03,
     thuThach: [.8, .94, 1.06],
     trumMau: 40, trumDanh: 1, trumHe: { lua: 1.2, sam: .95, am: .9, bang: 1, dat: .5, quang: 1, nuoc: 1.15, cay: .8 }, cuong: [1.8, 1.4],

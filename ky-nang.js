@@ -103,10 +103,13 @@ const KN = {
 };
 for (const k in KN) KN[k].cs = CB.rieng[k] ?? 1;
 // Thức tỉnh: rồng cấp 20 chọn một trong hai nhánh. chieu, noitai: thay cho bản thường. g: lời giải thích phần đổi
+// Con nào được thức tỉnh xem coThuc
 const THUC = {
   tinhha: { a: { t: 'Thiên Thể', chieu: ['Thiên hà sụp đổ', 'tat', [['st', .44, { moino: .08 }]]], g: 'Chiêu không rút Nộ nữa. Đối thủ càng nhiều Nộ càng đau: mỗi Nộ thêm 8% sát thương' }, b: { t: 'Hộ Vệ', chieu: ['Thiên hà che chở', 'tat', [['st', .36], ['rutkhien', 1, 2, .03]]], g: 'Mỗi Nộ rút được biến thành khiên 3% cho cả đội' } },
   kiemhao: { a: { t: 'Cuồng Kiếm', g: 'Hạ gục một đối thủ thì nhận ngay 1 Nộ' }, b: { t: 'Thủ Kiếm', g: 'Đồng đội cùng cột bị đánh thì chém trả kẻ đó, mỗi vòng một lần' } },
-  'dat-cay': { a: { t: 'Rễ Trói', noitai: { khi: 'bitrung', lam: [['tt', 'cham', 1]] }, g: 'Ai đánh trúng nó đều bị Chậm' }, b: { t: 'Tán Che', g: 'Gánh thay đồng đội 10% sát thương' } },
+  'dat-cay': { a: { t: 'Rễ Trói', noitai: { khi: 'bitrung', lam: [['tt', 'cham', 1]] }, g: 'Ai đánh trúng nó đều bị Chậm' }, b: { t: 'Tán Che', g: `Gánh thay đồng đội ${Math.round(CB.thucTinh.tanChe * 100)}% sát thương` } },
+  // cho: 1 là luật đã xong nhưng còn chờ tranh vẽ, chưa mở cho người chơi. Có tranh thì bỏ cờ này
+  thientuc: { cho: 1, a: { t: 'Huyết Túc', chieu: ['Nghìn chân xé xác', 'cot', [['st', 1.6, { xuyen: 1 }], ['tt', 'chay', .6]]], g: 'Chiêu đánh đau hơn và dễ gây Cháy cho cả cột' }, b: { t: 'Thiết Giáp', chieu: ['Giáp sắt cuộn mình', 'cot', [['st', 1.15, { xuyen: 1 }], ['khien', .18, 'minh']]], g: 'Chiêu tạo khiên cho chính nó, đổi lại đánh nhẹ hơn' } },
   lachong: { a: { t: 'Trống Trận', chieu: ['Trống giục quân', 'doi', [['tang', .24, 2, 'doi'], ['noit', 1, 2]]], g: 'Chiêu tăng sức đánh cả đội thay cho khiên' }, b: { t: 'Trống Hội', chieu: ['Trống đồng hộ quốc', 'doi', [['khien', .2]]], g: 'Khiên dày hơn hẳn, đổi lại không tặng Nộ' } },
   hoaphung: { a: { t: 'Lửa Thiêng', chieu: ['Lửa thiêng', 'tat', [['st', .38], ['tt', 'chay', .5]]], g: 'Chiêu đốt tất cả đối thủ thay vì chỉ hàng sau, không hồi sinh đồng đội' }, b: { t: 'Niết Bàn', chieu: ['Niết bàn', 'sau', [['hoisinh', .5], ['st', .8], ['tt', 'chay', 1]]], g: 'Đồng đội được hồi sinh với nửa cây máu' } },
   cuuvi: { a: { t: 'Hồ Yêu', chieu: ['Mộng hồ ly', 'don', [['st', 1.3], ['tt', 'mong', 1], ['cuop', 1]]], g: 'Chiêu làm đối thủ Mộng du thay vì Câm lặng' }, b: { t: 'Hồ Tiên', chieu: ['Chín đuôi dẫn hồn', 'don', [['st', 1.3], ['cuop', 1], ['noit', 1, 2]]], g: 'Chiêu tặng thêm 1 Nộ cho 2 đồng đội ít Nộ nhất' } },
@@ -118,6 +121,7 @@ const THUC = {
   cosuong: { a: { t: 'Tuyết Lở', chieu: ['Tuyết lở ngàn cân', 'truoc', [['st', .7], ['tt', 'choang', .18], ['khieu', 2]]], g: 'Chiêu đánh đau hơn và có thể gây Choáng, không gây Chậm nữa' }, b: { t: 'Cổ Sơn', chieu: ['Núi thiêng che chở', 'truoc', [['st', .25], ['khieu', 2], ['khien', .07, 'doi']]], g: 'Chiêu che khiên cả đội, đổi lại đánh nhẹ hơn và không gây Chậm' } },
   luusa: { a: { t: 'Hỏa Châm', chieu: ['Ba nhát hỏa châm', 'ngausau', [['st', .57], ['tt', 'chay', .55]], 3], g: 'Chiêu đâm ba nhát vào hàng sau thay vì một, mỗi nhát nhẹ hơn' }, b: { t: 'Sa Vương', chieu: ['Sa vương giáng thế', 'sauyeu', [['st', 1], ['tt', 'chay', 1], ['khien', .17, 'minh']]], g: 'Chiêu tạo khiên cho chính nó, đổi lại đánh nhẹ hơn' } },
 };
+const coThuc = k => !!THUC[k] && !THUC[k].cho && bac6(k) >= CB.thucTinh.tuBac;
 const kn6 = (k, th, kc, kn) => { const x = th && THUC[k]?.[th], g = x ? { ...KN[k], ...(x.chieu ? { chieu: x.chieu } : {}), ...(x.noitai ? { noitai: x.noitai } : {}) } : KN[k]; return kc || kn ? { ...g, chieu: manhC(g.chieu, kc || 0), noitai: manhN(g.noitai, kn || 0) } : g; };
 // Mô tả bằng lời, viết từ chính dữ liệu nên luôn khớp với số đang dùng
 const so6 = x => String(Math.round(x * 100) / 100).replace('.', ','), pt6 = x => so6(x * 100) + '%';
