@@ -86,6 +86,7 @@ const T6 = (() => {
     if (t.hp > 0 && q.khi === 'mauxuong' && tiMau(t) < q.moc && (t.dem.moc || 0) < q.toida) { t.dem.moc = (t.dem.moc || 0) + 1; gi(tr, 'noitai', { u: t.id }); chay(tr, t, q.lam, {}); }
     if (!m.phu && q.khi === 'bitrung' && u.hp > 0 && (t.hp > 0 || q.lam[0][0] === 'phan') && (!q.neu || q.neu === 'canchien' && m.canchien || q.neu === 'chieu' && m.chieu) && !(q.moivong && t.vg.trung) && !(q.toida && (t.dem.trung || 0) >= q.toida) && trung(tr, q.tile ?? 1)) { t.vg.trung = 1; t.dem.trung = (t.dem.trung || 0) + 1; gi(tr, 'noitai', { u: t.id }); chay(tr, t, q.lam, { t: u, d }); }
     if (!m.phu && t.hp > 0 && q.khi === 'ren' && (t.dem.giap || 0) < q.toi) { t.dem.giap = (t.dem.giap || 0) + 1; if (t.dem.giap === q.toi) gi(tr, 'noitai', { u: t.id }); }
+    if (!m.phu && t.hp > 0 && u.hp > 0 && u.p.khi === 'dausam') { t.dem.sam = (t.dem.sam || 0) + 1; if (t.dem.sam >= u.p.du) { t.dem.sam = 0; gi(tr, 'noitai', { u: u.id }); danh(tr, u, t, u.p.lam[0][1], { phu: 1 }); if (tr.het != null) return d; } }
     if (t.hp > 0) moc(tr, t, 'mauxuong', { t: u }); if (!m.phu && t.hp > 0 && u.hp > 0) moc(tr, t, 'bitrung', { t: u, d }, m); if (!m.phu) for (const h of u.hk) if (h.khi === 'hut' && dkMoc(tr, u, t, h, m)) hoi(tr, u, d * h.x, u);
     if (!m.phu && u.hp > 0) { const w = ban(tr, t).find(w => w.th === 'b' && w.k === 'kiemhao' && w !== t && cot(w.o) === cot(t.o) && !w.vg.thu); if (w) { w.vg.thu = 1; gi(tr, 'noitai', { u: w.id }); danh(tr, w, u, .2, { phu: 1 }); } }
     if (t.hp <= 0) guc(tr, t, u); else if (t.hp > 0) doiPha(tr, t); return d;
