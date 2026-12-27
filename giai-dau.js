@@ -6,9 +6,10 @@ const GD = (() => {
   const VT = [['dodon'], ['dausi', 'satthu'], ['dausi', 'satthu'], ['phapsu'], ['khongche'], ['hotro']];
   const khach = (tuan, i) => { let h = bam(`khach${tuan}.${i}`); const r = n => { h = Math.imul(h ^ h >>> 13, 1274126177) >>> 0; h = (h + 0x6D2B79F5) >>> 0; return h % n; }, t = []; for (const v of VT) { const L = BK.slice(0, 54).filter(k => v.includes(KN[k].vai) && !t.includes(k)); t.push(L[r(L.length)]); } return { n: KHACH[(tuan * 3 + i) % KHACH.length], khach: 1, c: `khach${i}`, t: T6.xepDoi(t.map(k => ({ k, lv: 20, sa: 2, kc: 3, kn: 2 }))) }; };
   const san = (t, bang) => bang ? t.map(({ k, o }) => ({ k, o, lv: 10 })) : t.map(({ k, lv, o, th, sa, bc, kc, kn }) => ({ k, lv, o, th, sa, bc, kc, kn }));
+  // khon: 1 để máy luôn chọn nước tốt nhất, thấp hơn thì mayChon dùng Math.random và mỗi máy ra một kết quả
   // Một cặp đấu CB.giaiDau.van ván, đổi bên mỗi ván. Trả về số ván thắng của a
   const hatVan = (tuan, a, b, v) => bam(`${tuan}|${a.c}|${b.c}|${v}`);
-  const van = (tuan, a, b, v, bang) => { const dao = v % 2, x = dao ? b : a, y = dao ? a : b, w = T6.danhHet(T6.tao({ a: san(x.t, bang), b: san(y.t, bang), cong: true, nguoi: true, phang: bang, hat: hatVan(tuan, a, b, v) }), [{ khon: .95 }, { khon: .95 }]); return w === (dao ? 1 : 0) ? 1 : 0; };
+  const van = (tuan, a, b, v, bang) => { const dao = v % 2, x = dao ? b : a, y = dao ? a : b, w = T6.danhHet(T6.tao({ a: san(x.t, bang), b: san(y.t, bang), cong: true, nguoi: true, phang: bang, hat: hatVan(tuan, a, b, v) }), [{ khon: 1 }, { khon: 1 }]); return w === (dao ? 1 : 0) ? 1 : 0; };
   const cap = L => { const R = []; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) R.push([i, j]); return R; };
   // Bảng xếp hạng. D: danh sách đội đã xếp theo mã để thứ tự không ảnh hưởng kết quả. nghi(): nhường máy giữa các cặp đấu cho khỏi giật
   const xep = async (D, tuan, bang, nghi) => {

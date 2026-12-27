@@ -18,7 +18,7 @@ const CB = {
   kinhTe: { choSuong: [4000, 12000], tranDau: { so: 5, phut: 12, it: 150, tc: 1 }, tuan: [[8, { gold: 3000, tc: 1 }], [18, { gem: 5, tc: 2 }], [30, { gem: 10, tc: 4 }]] },
   // Sự kiện. thang: vật phẩm mỗi trận thắng, tranNgay: tối đa mỗi ngày từ đánh trận, nhiemVu: mỗi nhiệm vụ ngày, mo: gom đủ chừng này thì được mở một túi
   // tran: ba mức đấu mỗi ngày của sự kiện lớn [tên, cấp, sức, vật phẩm]
-  suKien: { thang: 4, tranNgay: 60, nhiemVu: 5, mo: 25, soRongHe: 3, tran: [['Vui', 10, .75, 15], ['Rộn ràng', 20, .85, 25], ['Tưng bừng', 20, 1.15, 40]],
+  suKien: { thang: 4, tranNgay: 60, nhiemVu: 5, mo: 25, soRongHe: 3, tran: [['Vui', 10, .98, 15], ['Rộn ràng', 20, 1.25, 25], ['Tưng bừng', 20, 1.5, 40]],
     mocMua: [[30, { gold: 3000 }], [80, { tc: 2 }], [150, { gem: 6 }], [260, { deco: 1 }], [420, { tc: 4 }], [600, { gold: 15000, gem: 12 }], [850, { trung: 1 }]],
     mocHe: [[20, { gold: 2000 }], [50, { tc: 1 }], [90, { gem: 4 }], [150, { tc: 2 }], [220, { trung: 1 }]],
     tui: [[34, 'gold'], [26, 'fruit'], [22, 'gem'], [14, 'tc'], [4, 'nhieu']] },
@@ -38,15 +38,15 @@ const CB = {
   // Điểm: từ cấp tuCap, cứ capMoiDiem cấp được 1 điểm, tối đa diemToiDa; mỗi bậc thêm diemMoiBac
   tinhThong: { moiCap: .08, toiDa: 5, moc: [3, 5], tuCap: 8, capMoiDiem: 2, diemToiDa: 7, diemMoiBac: 1, gia: [200, 400, 800, 1200, 2000], hocLai: 1000,
     rieng: {
-      lua: [0.008, 0.002], bang: [0.012, 0.025], dat: [0.029, 0.001], sam: [0.011, 0.022], nuoc: [0.003, 0.008], 'cay-lua': [0.005, 0.004],
-      'dat-lua': [0.013, 0.003], 'lua-sam': [0.003, 0.006], 'nuoc-lua': [0.007, 0.019], 'quang-lua': [0.001, 0.007], 'lua-am': [0.018, 0.003], 'bang-cay': [0.03, 0.012],
-      'bang-dat': [0.022, 0.013], 'sam-bang': [0.005, 0.012], 'nuoc-bang': [0.011, 0.009], 'bang-quang': [0.014, 0.019], 'am-bang': [0.021, 0.016], 'dat-cay': [0.023, 0.027],
-      'cay-sam': [0.004, 0.003], 'cay-nuoc': [0.012, 0.001], 'quang-cay': [0.012, 0.005], 'am-cay': [0.017, 0.033], 'dat-sam': [0.017, 0.02], 'dat-nuoc': [0.023, 0.001],
-      'dat-quang': [0.006, 0.044], 'dat-am': [0.007, 0.016], 'sam-quang': [0.001, 0.004], 'am-sam': [0.001, 0.011], 'nuoc-quang': [0.027, 0.045], 'am-nuoc': [0.001, 0.002],
-      'am-quang': [0.006, 0.018], truclam: [0.018, 0.006], keobong: [0.002, 0], dieugiay: [0.02, 0.002], vuanh: [0.018, 0.002], hainguyet: [0.022, 0.022],
-      xuyenson: [0.02, 0.009], cuuvi: [0.012, 0.014], sonquan: [0.026, 0.001], kiemhao: [0.024, 0], luuly: [0.013, 0], vamong: [0.004, 0.004],
-      hoaphung: [0.025, 0.003], matvuong: [0.011, 0.002], ngocdao: [0.036, 0.034], mongdiep: [0.018, 0.006], thientuc: [0.013, 0], thangvan: [0.018, 0.002],
-      macvu: [0.015, 0.031], lucduc: [0.002, 0.014], lanvu: [0.021, 0.016], luongnghi: [0.019, 0.015], cosuong: [0.023, 0.008], luusa: [0.04, 0.029],
+      lua: [0.009, 0.005], bang: [0.011, 0.027], dat: [0.028, 0.001], sam: [0.011, 0.024], nuoc: [0.002, 0.014], 'cay-lua': [0.002, 0.008],
+      'dat-lua': [0.011, 0.003], 'lua-sam': [0, 0.009], 'nuoc-lua': [0.004, 0.023], 'quang-lua': [0.001, 0.008], 'lua-am': [0.012, 0.009], 'bang-cay': [0.029, 0.012],
+      'bang-dat': [0.019, 0.016], 'sam-bang': [0.007, 0.011], 'nuoc-bang': [0.011, 0.009], 'bang-quang': [0.013, 0.018], 'am-bang': [0.019, 0.017], 'dat-cay': [0.023, 0.026],
+      'cay-sam': [0, 0.006], 'cay-nuoc': [0.012, 0], 'quang-cay': [0.015, 0], 'am-cay': [0.017, 0.034], 'dat-sam': [0.019, 0.018], 'dat-nuoc': [0.021, 0],
+      'dat-quang': [0.004, 0.045], 'dat-am': [0.003, 0.022], 'sam-quang': [0.002, 0.007], 'am-sam': [0.001, 0.014], 'nuoc-quang': [0.02, 0.045], 'am-nuoc': [0.001, 0.002],
+      'am-quang': [0.003, 0.022], truclam: [0.02, 0.006], keobong: [0.003, 0], dieugiay: [0.021, 0], vuanh: [0.019, 0], hainguyet: [0.023, 0.023],
+      xuyenson: [0.023, 0.006], cuuvi: [0.013, 0.015], sonquan: [0.028, 0.003], kiemhao: [0.024, 0], luuly: [0.011, 0.002], vamong: [0.008, 0.002],
+      hoaphung: [0.027, 0], matvuong: [0.009, 0.006], ngocdao: [0.032, 0.038], mongdiep: [0.02, 0.004], thientuc: [0.013, 0.001], thangvan: [0.02, 0],
+      macvu: [0.014, 0.033], lucduc: [0.001, 0.019], lanvu: [0.022, 0.013], luongnghi: [0.016, 0.018], cosuong: [0.024, 0.006], luusa: [0.041, 0.033],
     },
   },
 
