@@ -169,6 +169,7 @@ const T6 = (() => {
       const khoa = ['bang', 'choang', 'mong'].find(e => u.st[e]);
       if (khoa) { delete u.st[khoa]; u.st.tinh = { n: u.khang ? 3 : 2 }; gi(tr, 'matluot', { u: u.id, tt: khoa }); if (khoa === 'mong') { const d = Math.min(u.hp - 1, Math.round(sucDanh(tr, u) * tr.S.can * .5 / (1 + u.thu / 100))); if (d > 0) { u.hp -= d; gi(tr, 'mat', { u: u.id, d, hp: u.hp, tt: 'mong' }); } doiNo(tr, u, 1, 'thuong'); } xongLuot(tr, u); continue; }
       if (u.sauchieu) { u.sauchieu = 0; chay(tr, u, u.p.lam, {}); if (tr.het != null) break; }
+      if (u.p.khi === 'daycot') { u.dem.cot = (u.dem.cot || 0) + 1; if (u.dem.cot % u.p.moi === 0) { chay(tr, u, u.p.lam, {}); if (tr.het != null) break; } }
       if (u.don && tr.v >= u.don.v) { tuyetKy(tr, u); if (u.hp > 0) xongLuot(tr, u); else tr.hang = tr.hang.filter(i => i !== u.id); continue; }
       tr.den = u.id; return { luot: u.id, nk: layNk(tr), het: null };
     }
