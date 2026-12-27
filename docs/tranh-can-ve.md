@@ -4,7 +4,7 @@ Luật chơi của mọi mục dưới đây đã xong. Có tranh là gắn vào
 
 ## Đang chờ
 
-**Bộ Thiên Túc mới.** Đã vẽ xong theo mẫu B: rồng nhí, trưởng thành, nhánh tấn công, nhánh hộ vệ, ba hào quang và đòn đánh. Tám ảnh nằm trong tệp Figma "Quần đảo rồng - tranh bổ sung", còn chờ xuất ảnh gốc PNG 1x. Gắn xong thì bỏ cờ `cho: 1` của `thientuc` trong `ky-nang.js` là mở thức tỉnh.
+**48 vật phẩm cho chiêu.** Ba ảnh ghép 4 × 4 trong tệp Figma, dùng cho bản diễn chiêu mới.
 
 ## Đã gắn
 
@@ -13,6 +13,7 @@ Luật chơi của mọi mục dưới đây đã xong. Có tranh là gắn vào
 | 8 biểu tượng | `img/bieu-tuong.webp`, ô 48 tới 55 | Hoa đào, lì xì, pháo hoa, đèn lồng, bông tuyết, cúp, huy hiệu, đầu lân |
 | 4 đồ trang trí Tết | `img/trang-tri.webp`, ô 23 tới 26 | Chậu mai vàng, Mâm bánh chưng, Cây nêu ngày Tết, Cổng hoa đào. Thuyền ra khơi dời sang ô 29 |
 | Quảng trường đêm Tết | `img/san/tet-rong.jpg`, `tet-doc.jpg` | Bảng sự kiện và sân đấu dịp Tết |
+| Thiên Túc vẽ lại | `img/thuc-tinh.webp` hàng 13, `rong/thientuc*`, `hu/c/thientuc*` | Bốn dáng, ba hào quang, đòn đánh. Thức tỉnh đã mở |
 | Thiên Cơ | `img/thuc-tinh.webp` hàng 12, `rong/thienco*`, `hu/c/thienco*` | Rồng Thần thoại mới chủ đề máy móc, đủ bốn dáng, ba hào quang và đòn đánh. `thienco-vong` và `thienco-danh-do` cắt, nhuộm màu từ tranh gốc |
 | Nguyệt Giải | `img/thuc-tinh.webp` hàng 11, `rong/nguyetgiai*`, `hu/c/nguyetgiai*` | Rồng Huyền thoại mới, đủ bốn dáng, ba hào quang và đòn đánh |
 

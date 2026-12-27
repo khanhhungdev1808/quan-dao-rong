@@ -25,7 +25,7 @@ const CB = {
   // Giải đấu bạn bè: van là số ván mỗi cặp, it là số đội tối thiểu (thiếu thì mời đội khách), qua theo hạng
   giaiDau: { van: 5, it: 4, toiDa: 12, qua: [{ tc: 4, gem: 8 }, { tc: 3, gem: 5 }, { tc: 2, gem: 3 }, { tc: 1, gem: 2 }] },
   // Thức tỉnh: them là máu và sức đánh cộng thêm; rieng: [nhánh a, nhánh b] cho con cần số khác, do `gia-lap.js canthuc` chỉnh
-  thucTinh: { tuBac: 3, tanChe: .05, them: .05, rieng: { tinhha: [0.1, 0.07], thientuc: [0.05, 0.05], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07], nguyetgiai: [0.07, 0.01], thienco: [0.05, 0.08] },  vang: 5000, tinhThe: 5 },
+  thucTinh: { tuBac: 3, tanChe: .05, them: .05, rieng: { tinhha: [0.1, 0.07], thientuc: [0.06, 0.08], kiemhao: [0.06, 0.06], 'dat-cay': [0.11, 0.01], lachong: [0.25, 0.07], hoaphung: [0.01, 0.02], cuuvi: [0.03, 0.08], thangvan: [0.19, 0.07], macvu: [0.06, 0.11], lucduc: [0.08, 0.06], lanvu: [0.07, 0.09], luongnghi: [0.06, 0.09], cosuong: [0.07, 0.08], luusa: [0.06, 0.07], nguyetgiai: [0.07, 0.01], thienco: [0.05, 0.08] },  vang: 5000, tinhThe: 5 },
   // Mỗi cấp rồng: máu và sức đánh tăng bao nhiêu so với cấp 1
   cap: { mau: .09, danh: .07 },
   lucChien: { goc: 1600, moiCapTT: .02 },
