@@ -52,7 +52,7 @@ Nhân cho cả máu lẫn sức đánh. Tinh thông chủ yếu làm chính kỹ
 
 Mỗi hệ một kiểu, ghép từ tranh hiệu ứng đã vẽ sẵn trong game (`fx/`, `hu/`, `vong/`). Không vẽ lại rồng. Ba chỗ dùng:
 
-1. **Lúc mở mốc:** cả màn hình là cảnh riêng của hệ. Cảnh tan thì hào quang riêng của con rồng hiện lại. Bấm vào màn hình để bỏ qua đoạn đầu; vào Tinh thông bấm "Xem lại" để xem lần nữa. Lên bậc + và ++ cũng dùng cảnh này, kèm vòng sáng của bậc.
+1. **Lúc mở mốc:** mở màn bằng cảnh của hệ chính, hệ thứ hai góp thêm một nét lớn, rồi cảnh tan để hào quang sống và đòn riêng của chính con đó kết màn. Vì vậy 61 con có 61 màn khác nhau. Bấm vào màn hình để bỏ qua đoạn đầu; vào Tinh thông bấm "Xem lại" để xem lần nữa. Lên bậc + và ++ cũng dùng cảnh này, kèm vòng sáng của bậc.
 2. **Mốc kích hoạt trong trận:** ký hiệu của hệ bùng lên quanh con đó, kèm tên mốc. Một con cách nhau ít nhất 0,9 giây để không rối mắt, và không làm trận chậm lại.
 3. **Chiêu đã học cấp 5:** dải tên Chiêu viền vàng, sau đó cảnh lớn của hệ mở ra sau lưng con ra đòn.
 
@@ -73,7 +73,7 @@ Mỗi hệ một kiểu, ghép từ tranh hiệu ứng đã vẽ sẵn trong gam
 
 *Ảnh trong trận gọi thử bốn hệ trên cùng một con để so sánh.*
 
-Rồng hai hệ có thêm hạt màu của hệ thứ hai. Để nhẹ máy: vẽ bằng canvas 2D, độ nét tối đa 1,5 lần, mảnh tranh và quầng sáng dựng sẵn một lần, không quá 150 hạt. Máy vẽ chậm hơn 40 khung mỗi giây thì tự giảm độ nét và bớt nửa số hạt. Bật "giảm chuyển động" thì chỉ hiện cảnh tĩnh.
+Để nhẹ máy: vẽ bằng canvas 2D, độ nét tối đa 1,5 lần, mảnh tranh và quầng sáng dựng sẵn một lần, không quá 150 hạt. Máy vẽ chậm hơn 40 khung mỗi giây thì tự giảm độ nét và bớt nửa số hạt. Bật "giảm chuyển động" thì chỉ hiện cảnh tĩnh.
 
 ## Kết quả cân bằng, trước và sau
 
@@ -88,7 +88,7 @@ Số đầy đủ ở [`ket-qua-can-bang.md`](ket-qua-can-bang.md). Mức lệch
 | Đội 3 con đỡ đòn, xếp tùy ý | 78% thắng | khoảng 52% |
 | Đội 3 con hỗ trợ, xếp tùy ý | 30% thắng | khoảng 47% |
 
-Còn chưa đều: lợi ích của từng hướng học vẫn khác nhau (có con thêm 10 điểm, có con thêm 28 điểm) khi chỉ một mình nó được học. Ưu tiên đường cuối game thẳng nên chấp nhận chỗ này.
+Học kỹ năng: với cùng một con, hướng Chiêu và hướng nội tại đáng học ngang nhau, chênh trung bình dưới 2 điểm. Khi chỉ một mình nó được học thì các con vẫn lợi khác nhau (10 tới 30 điểm). Khi cả hai đội đã tối đa, tình huống thật ở cuối game, bỏ học Chiêu mất 4 tới 15 điểm và bỏ nội tại mất 0,5 tới 14 điểm (`gia-lap.js ttthat`).
 
 ## Bản lưu
 
@@ -110,3 +110,7 @@ Rồng lưu thêm `sa` (sao), `bc` (bậc), `kc` (cấp Chiêu), `kn` (cấp n�
 3. **Không thêm bậc thứ ba.** Yêu cầu nêu "Thần Thoại, +, ++" và người chơi cũ đang có dữ liệu theo đúng hai bậc này.
 4. **Đổi bốn mốc quá mạnh.** Giả lập cho thấy "vào trận được 1 Nộ" một mình đáng 17 đến 22 điểm phần trăm thắng, gấp ba mốc khác. Nghìn chân chạy trước (Thiên Túc) và Gió lên sớm (Diều Giấy) đổi thành được Nhanh 2 vòng; Bình minh (Thái Dương) thành khiên 10%; Cánh bướm thứ ba (Mộng Điệp) thành đánh thêm 35% sức đánh. Mười sáu mốc khác giảm con số hoặc đổi thành khiên.
 5. **Thức tỉnh không còn cố định 5%.** Có nhánh trước đây chọn xong lại yếu đi (Trống Trận của Lạc Hồng, Mùa Vàng của Thang Vân). Giờ mỗi nhánh có số riêng, ghi trong màn chọn nhánh.
+6. **Thức tỉnh chỉ từ Huyền thoại trở lên** (`CB.thucTinh.tuBac`), theo đề xuất của chủ game. Năm con dưới bậc đó từng thức tỉnh được là Kiếm Hào, Cổ Sương, Lưu Sa, Cửu Vĩ, Cổ Thụ: không mở mới, ai đã thức tỉnh thì giữ nguyên hình và kỹ năng. Thiên Túc là con Huyền thoại duy nhất còn thiếu, luật đã xong và chờ tranh (cờ `cho` trong ky-nang.js), xem `tranh-can-ve.md`.
+7. **Tán Che của Cổ Thụ** gánh 5% thay vì 10% sát thương, lợi ích từ +14 về khoảng +6 tới +8 điểm.
+8. **Độ khó liền mạch.** Trùm đảo 1 tới 8 hợp với đội 3 tới 6 con, tỉ lệ thắng đi dần từ khoảng 90% xuống 70%. Ác mộng I hợp với đội 3 sao đã học Tinh thông, cấp II với đội 5 sao, cấp III với đội bậc +. Lệnh `gia-lap.js cankho` tự chỉnh.
+9. **Nhiệm vụ Thức tỉnh** dời ra sau nhiệm vụ hạ Cự Long, vì phải có rồng Huyền thoại mới làm được. Bản lưu cũ được dời theo, không mất chỗ đang làm.

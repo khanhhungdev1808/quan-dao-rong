@@ -24,6 +24,8 @@ Mở http://localhost:8000. Phải chạy qua máy chủ như trên, mở thẳn
 | `rong.js` | Cử động của rồng |
 | `dao.js`, `fx.js`, `tt.js` | Đảo, hiệu ứng, thời tiết |
 | `sw.js`, `tep.json` | Giữ sẵn tệp trên máy người chơi, chơi được khi mất mạng |
+| `su-kien.js`, `giai-dau.js`, `luu.js` | Lịch sự kiện, giải đấu bạn bè, bản dự phòng |
+| `moc-fx.js` | Màn mở mốc, lên bậc, thức tỉnh |
 | `cong-cu/` | Công cụ chạy bằng Node: đóng gói, giả lập, kiểm tra |
 | `docs/` | Thiết kế hệ thống sức mạnh và kết quả cân bằng |
 | `am.js` | Âm thanh |
